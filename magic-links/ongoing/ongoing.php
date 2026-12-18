@@ -289,17 +289,19 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         if ( !isset( $params['id'], $params['code'] ) ){
             return new WP_Error( __METHOD__, 'Missing params', [ 'status' => 400 ] );
         }
+        // Validate the activation code FIRST, for ALL statuses, before fetching the record or
+        // emitting any account link. An already-active record is no exception.
+        $saved_code = get_post_meta( $params['id'], 'activation_code', true );
+        if ( empty( $saved_code ) || ! is_string( $params['code'] ) || ! hash_equals( (string) $saved_code, (string) $params['code'] ) ) {
+            return new WP_Error( __METHOD__, 'Invalid Code', [ 'status' => 401 ] );
+        }
+
         $status = get_post_meta( $params['id'], 'status', true );
         $subscriber = DT_Posts::get_post( 'subscriptions', $params['id'], true, false );
         $account_link = DT_Prayer_Campaigns_Send_Email::management_link( $subscriber );
         if ( $status === 'active' ){
             wp_redirect( $account_link );
             exit;
-        }
-        $saved_code = get_post_meta( $params['id'], 'activation_code', true );
-        // create
-        if ( $params['code'] !== $saved_code ) {
-            return new WP_Error( __METHOD__, 'Invalid Code', [ 'status' => 400 ] );
         }
 
         DT_Subscriptions_Base::manually_activate_subscriber_account( $params['id'] );
