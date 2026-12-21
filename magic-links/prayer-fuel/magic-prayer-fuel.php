@@ -238,6 +238,9 @@ class Campaigns_Prayer_Fuel extends DT_Magic_Url_Base {
 
 
     public static function display_prayer_fuel( $campaign_id, $lang ){
+        if ( !dt_campaign_is_valid_lang( $lang ) ){
+            $lang = 'en_US';
+        }
         $campaign = DT_Posts::get_post( 'campaigns', $campaign_id, true, false );
         $theme_color = DT_Campaign_Landing_Settings::get_campaign_color( $campaign_id );
 

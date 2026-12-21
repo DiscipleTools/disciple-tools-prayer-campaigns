@@ -26,13 +26,13 @@ class Porch_Campaigns_API {
             $url = $remote . $params['parts']['root'] . '/v1/' .  $params['parts']['type'] . '/' . ( $params['url'] ?? '' );
             if ( !empty( $remote ) ){
                 if ( $request->get_method() === 'GET' ){
-                    $fetch = wp_remote_get( $url, [ 'body' => $params ] );
+                    $fetch = wp_safe_remote_get( $url, [ 'body' => $params ] );
                     if ( !is_wp_error( $fetch ) ){
                         return json_decode( wp_remote_retrieve_body( $fetch ) );
                     }
                 }
                 if ( $request->get_method() === 'POST' ){
-                    $fetch = wp_remote_post( $url, [ 'body' => $params ] );
+                    $fetch = wp_safe_remote_post( $url, [ 'body' => $params ] );
                     if ( !is_wp_error( $fetch ) ){
                         $body = json_decode( wp_remote_retrieve_body( $fetch ), true );
                         return new WP_REST_Response( $body, isset( $fetch['response']['code'] ) ? $fetch['response']['code'] : 200 );

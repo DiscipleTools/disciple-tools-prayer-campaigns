@@ -142,11 +142,17 @@ function dt_campaign_get_current_lang( $lang = 'en_US' ): string {
     } elseif ( isset( $_COOKIE['dt-magic-link-lang'] ) && !empty( $_COOKIE['dt-magic-link-lang'] ) ){
         $requested_lang = sanitize_text_field( wp_unslash( $_COOKIE['dt-magic-link-lang'] ) );
     }
-    // Only locale codes such as en, en_US or zh-Hant: the value is printed in attributes and shortcodes.
-    if ( preg_match( '/^[a-zA-Z]{2,3}(?:[_-][a-zA-Z0-9]{2,8})*$/', $requested_lang ) ){
+    if ( dt_campaign_is_valid_lang( $requested_lang ) ){
         $lang = $requested_lang;
     }
     return $lang;
+}
+
+/**
+ * Only locale codes such as en, en_US or zh-Hant: the value is printed in attributes and shortcodes.
+ */
+function dt_campaign_is_valid_lang( $lang ): bool {
+    return is_string( $lang ) && preg_match( '/^[a-zA-Z]{2,3}(?:[_-][a-zA-Z0-9]{2,8})*$/', $lang ) === 1;
 }
 
 function dt_campaign_set_translation( $lang ){

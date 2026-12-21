@@ -473,7 +473,7 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
         if ( isset( $new_values['timezone'] ) ){
             $updates['timezone'] = $new_values['timezone'];
         }
-        if ( isset( $new_values['language'] ) ){
+        if ( isset( $new_values['language'] ) && dt_campaign_is_valid_lang( $new_values['language'] ) ){
             $updates['lang'] = $new_values['language'];
         }
         if ( isset( $new_values['receive_prayer_time_notifications'] ) ){
