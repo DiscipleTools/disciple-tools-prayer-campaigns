@@ -342,6 +342,11 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
                 <h3><?php esc_html_e( 'Here you can manage your prayer commitments and account settings.', 'disciple-tools-prayer-campaigns' ); ?></h3>
             </div>
         <?php endif; ?>
+        <?php if ( isset( $_GET['email_changed'] ) ) : ?>
+            <div class="verified-section">
+                <h3><?php esc_html_e( 'Your email address has been updated.', 'disciple-tools-prayer-campaigns' ); ?></h3>
+            </div>
+        <?php endif; ?>
 
         <div id="wrapper">
             <!-- links -->
@@ -443,6 +448,15 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
             ]
         );
         register_rest_route(
+            $namespace, '/'. $this->type . '/verify-email-change', [
+                [
+                    'methods'  => 'GET',
+                    'callback' => [ $this, 'verify_email_change' ],
+                    'permission_callback' => '__return_true',
+                ],
+            ]
+        );
+        register_rest_route(
             $namespace, '/'. $this->type . '/update-profile', [
                 [
                     'methods'  => 'POST',
@@ -466,9 +480,18 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
         if ( isset( $new_values['name'] ) ){
             $updates['name'] = $new_values['name'];
         }
+        $email_verification_sent = false;
         if ( isset( $new_values['email'] ) ){
-            $existing_email = $subscriber['contact_email'][0];
-            $updates['contact_email'] = [ [ 'key' => $existing_email['key'], 'value' => $new_values['email'] ] ];
+            if ( !is_string( $new_values['email'] ) || !is_email( $new_values['email'] ) ){
+                return new WP_Error( __METHOD__, 'Invalid email', [ 'status' => 400 ] );
+            }
+            // A new address only replaces the current one after it is confirmed from its own inbox.
+            if ( strtolower( $new_values['email'] ) !== strtolower( $subscriber['contact_email'][0]['value'] ?? '' ) ){
+                $change_code = dt_create_unique_key();
+                update_post_meta( $subscriber_id, 'pending_email', $new_values['email'] );
+                update_post_meta( $subscriber_id, 'email_change_code', $change_code );
+                $email_verification_sent = (bool) DT_Prayer_Campaigns_Send_Email::send_email_change_verification( $subscriber_id, $new_values['email'], $change_code );
+            }
         }
         if ( isset( $new_values['timezone'] ) && dt_campaign_is_valid_timezone( $new_values['timezone'] ) ){
             $updates['timezone'] = $new_values['timezone'];
@@ -483,7 +506,34 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
             $updates['auto_extend_prayer_times'] = !empty( $new_values['auto_extend_prayer_times'] );
         }
         $updated = DT_Posts::update_post( 'subscriptions', $subscriber_id, $updates, true, false );
-        return true;
+        return $email_verification_sent ? [ 'email_verification_sent' => true ] : true;
+    }
+
+    public function verify_email_change( WP_REST_Request $request ){
+        $params = dt_recursive_sanitize_array( $request->get_params() );
+        if ( !isset( $params['id'], $params['code'] ) || !is_string( $params['code'] ) ){
+            return new WP_Error( __METHOD__, 'Missing params', [ 'status' => 400 ] );
+        }
+        $subscriber_id = (int) $params['id'];
+        $saved_code = get_post_meta( $subscriber_id, 'email_change_code', true );
+        $pending_email = get_post_meta( $subscriber_id, 'pending_email', true );
+        if ( get_post_type( $subscriber_id ) !== 'subscriptions' || empty( $saved_code ) || empty( $pending_email ) || !hash_equals( (string) $saved_code, $params['code'] ) ){
+            return new WP_Error( __METHOD__, 'Invalid Code', [ 'status' => 401 ] );
+        }
+        $subscriber = DT_Posts::get_post( 'subscriptions', $subscriber_id, true, false );
+        if ( is_wp_error( $subscriber ) ){
+            return $subscriber;
+        }
+        $email_value = [ 'value' => $pending_email ];
+        if ( !empty( $subscriber['contact_email'][0]['key'] ) ){
+            $email_value['key'] = $subscriber['contact_email'][0]['key'];
+        }
+        DT_Posts::update_post( 'subscriptions', $subscriber_id, [ 'contact_email' => [ $email_value ] ], true, false );
+        delete_post_meta( $subscriber_id, 'pending_email' );
+        delete_post_meta( $subscriber_id, 'email_change_code' );
+
+        wp_redirect( DT_Prayer_Campaigns_Send_Email::management_link( $subscriber ) . '?email_changed=true' );
+        exit;
     }
 
     public function delete_profile( WP_REST_Request $request ){

@@ -461,6 +461,9 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
 //        }
 
         $email = $params['email'];
+        if ( !is_string( $email ) || !is_email( $email ) ){
+            return new WP_Error( __METHOD__, 'Invalid email', [ 'status' => 400 ] );
+        }
         $title = $params['name'];
         if ( empty( $title ) ) {
             $title = $email;

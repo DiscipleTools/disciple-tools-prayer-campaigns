@@ -185,6 +185,9 @@ export class cpProfile extends LitElement {
       }
     }).then((data)=>{
       this.show_spinner = false;
+      if ( data && data.email_verification_sent ){
+        alert( translate('Check your new email address to confirm the change.') )
+      }
       if ( this.updates.language ){
         //delete dt-magic-link-lang cookie
         document.cookie = 'dt-magic-link-lang=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';

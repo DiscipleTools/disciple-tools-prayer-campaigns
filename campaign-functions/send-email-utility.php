@@ -109,6 +109,40 @@ class DT_Prayer_Campaigns_Send_Email {
         return $sent;
     }
 
+    public static function send_email_change_verification( $subscriber_id, $new_email, $code ){
+        $subscriber = DT_Posts::get_post( 'subscriptions', $subscriber_id, true, false );
+        if ( is_wp_error( $subscriber ) ){
+            return false;
+        }
+        self::switch_email_locale( $subscriber['lang'] ?? null );
+        $campaign_id = $subscriber['campaigns'][0]['ID'] ?? null;
+
+        $verify_link = trailingslashit( site_url() ) . 'wp-json/subscriptions_app/v1/manage/verify-email-change?id=' . $subscriber_id . '&code=' . $code;
+
+        $subject = __( 'Confirm your new email address', 'disciple-tools-prayer-campaigns' );
+
+        $message = Campaigns_Email_Template::email_content_part( __( 'Confirm that you want to use this email address for your prayer commitments.', 'disciple-tools-prayer-campaigns' ) );
+        $message .= Campaigns_Email_Template::email_button_part(
+            __( 'Confirm Email Address', 'disciple-tools-prayer-campaigns' ),
+            $verify_link
+        );
+        $message .= Campaigns_Email_Template::email_content_part(
+            __( 'Or click this link:', 'disciple-tools-prayer-campaigns' ) . '<br>' .
+            '<a href="' . $verify_link. '">' . $verify_link . '</a>'
+        );
+        $message .= Campaigns_Email_Template::email_content_part(
+            __( 'If you did not request this email, please ignore it.', 'disciple-tools-prayer-campaigns' )
+        );
+
+        $full_email = Campaigns_Email_Template::build_campaign_email( $message, $campaign_id );
+
+        $sent = self::send_prayer_campaign_email( $new_email, $subject, $full_email, [], [], $campaign_id );
+        if ( !$sent ){
+            dt_write_log( __METHOD__ . ': Unable to send email change verification for subscriber ' . $subscriber_id );
+        }
+        return $sent;
+    }
+
     public static function generate_registration_attachments( $post_id ): array {
         $attachments = [];
 
