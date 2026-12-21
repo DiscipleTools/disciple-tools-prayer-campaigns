@@ -470,7 +470,7 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
             $existing_email = $subscriber['contact_email'][0];
             $updates['contact_email'] = [ [ 'key' => $existing_email['key'], 'value' => $new_values['email'] ] ];
         }
-        if ( isset( $new_values['timezone'] ) ){
+        if ( isset( $new_values['timezone'] ) && dt_campaign_is_valid_timezone( $new_values['timezone'] ) ){
             $updates['timezone'] = $new_values['timezone'];
         }
         if ( isset( $new_values['language'] ) && dt_campaign_is_valid_lang( $new_values['language'] ) ){

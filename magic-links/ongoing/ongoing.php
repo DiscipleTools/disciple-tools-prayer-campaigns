@@ -447,7 +447,7 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         if ( empty( $params['selected_times'] ) && empty( $params['recurring_signups'] ) ) {
             return new WP_Error( __METHOD__, 'Missing times and locations', [ 'status' => 400 ] );
         }
-        if ( !isset( $params['timezone'] ) || empty( $params['timezone'] ) ) {
+        if ( !isset( $params['timezone'] ) || !dt_campaign_is_valid_timezone( $params['timezone'] ) ) {
             return new WP_Error( __METHOD__, 'Missing timezone', [ 'status' => 400 ] );
         }
 //        if ( !isset( $params['code'] ) || empty( $params['code'] ) ) {

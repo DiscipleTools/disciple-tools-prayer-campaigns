@@ -155,6 +155,10 @@ function dt_campaign_is_valid_lang( $lang ): bool {
     return is_string( $lang ) && preg_match( '/^[a-zA-Z]{2,3}(?:[_-][a-zA-Z0-9]{2,8})*$/', $lang ) === 1;
 }
 
+function dt_campaign_is_valid_timezone( $timezone ): bool {
+    return is_string( $timezone ) && in_array( $timezone, DateTimeZone::listIdentifiers( DateTimeZone::ALL_WITH_BC ), true );
+}
+
 function dt_campaign_set_translation( $lang ){
     if ( $lang !== 'en_US' ){
         add_filter( 'determine_locale', function ( $locale ) use ( $lang ){
