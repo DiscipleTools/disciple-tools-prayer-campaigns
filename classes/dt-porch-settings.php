@@ -106,6 +106,9 @@ class DT_Porch_Settings {
 
     public static function update_values( $updates, $campaign_id = null ) {
         $current_campaign = DT_Campaign_Landing_Settings::get_campaign( $campaign_id );
+        if ( empty( $current_campaign['ID'] ) || !DT_Posts::can_update( 'campaigns', $current_campaign['ID'] ) ){
+            return false;
+        }
         $campaign_field_settings = DT_Posts::get_post_field_settings( 'campaigns' );
 
         $changes = [];
@@ -139,6 +142,9 @@ class DT_Porch_Settings {
     }
 
     public static function update_translations( $campaign_id, $new_translations ) {
+        if ( empty( $campaign_id ) || !DT_Posts::can_update( 'campaigns', (int) $campaign_id ) ){
+            return false;
+        }
         $current_translations = self::get_translations( $campaign_id );
 
         foreach ( $new_translations as $key => $lang_translations ){

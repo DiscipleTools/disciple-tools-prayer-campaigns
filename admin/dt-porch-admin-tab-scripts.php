@@ -21,6 +21,9 @@ class DT_Porch_Admin_Tab_Scripts extends DT_Porch_Admin_Tab_Base{
         if ( !isset( $_POST['dt_prayer_campaigns_scripts_nonce'] ) || !wp_verify_nonce( sanitize_key( wp_unslash( $_POST['dt_prayer_campaigns_scripts_nonce'] ) ), 'dt_prayer_campaigns_scripts' ) ){
             return;
         }
+        if ( !current_user_can( 'manage_dt' ) && !current_user_can( 'wp_api_allowed_user' ) ){
+            return;
+        }
         $post_args = dt_recursive_sanitize_array( $_POST );
 
         global $wpdb;
