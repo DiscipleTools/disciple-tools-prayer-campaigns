@@ -49,7 +49,7 @@ class Campaigns_Prayer_Fuel extends DT_Magic_Url_Base {
         /**
          * tests magic link parts are registered and have valid elements
          */
-        if ( !$this->check_parts_match() ){
+        if ( !$this->check_parts_match() || get_post_type( (int) $this->parts['post_id'] ) !== $this->post_type ){
             return;
         }
 
@@ -238,6 +238,9 @@ class Campaigns_Prayer_Fuel extends DT_Magic_Url_Base {
 
 
     public static function display_prayer_fuel( $campaign_id, $lang ){
+        if ( !dt_campaign_is_valid_lang( $lang ) ){
+            $lang = 'en_US';
+        }
         $campaign = DT_Posts::get_post( 'campaigns', $campaign_id, true, false );
         $theme_color = DT_Campaign_Landing_Settings::get_campaign_color( $campaign_id );
 
@@ -336,10 +339,7 @@ class Campaigns_Prayer_Fuel extends DT_Magic_Url_Base {
                 [
                     'methods'  => 'GET',
                     'callback' => [ $this, 'campaign_info' ],
-                    'permission_callback' => function( WP_REST_Request $request ){
-                        $magic = new DT_Magic_URL( $this->root );
-                        return $magic->verify_rest_endpoint_permissions_on_post( $request );
-                    },
+                    'permission_callback' => [ $this, 'verify_subscription_key' ],
                 ],
             ]
         );
@@ -348,10 +348,7 @@ class Campaigns_Prayer_Fuel extends DT_Magic_Url_Base {
                 [
                     'methods'  => 'POST',
                     'callback' => [ $this, 'manage_profile' ],
-                    'permission_callback' => function( WP_REST_Request $request ){
-                        $magic = new DT_Magic_URL( $this->root );
-                        return $magic->verify_rest_endpoint_permissions_on_post( $request );
-                    },
+                    'permission_callback' => [ $this, 'verify_subscription_key' ],
                 ],
             ]
         );
@@ -360,13 +357,20 @@ class Campaigns_Prayer_Fuel extends DT_Magic_Url_Base {
                 [
                     'methods'  => 'POST',
                     'callback' => [ $this, 'email_calendar' ],
-                    'permission_callback' => function( WP_REST_Request $request ){
-                        $magic = new DT_Magic_URL( $this->root );
-                        return $magic->verify_rest_endpoint_permissions_on_post( $request );
-                    },
+                    'permission_callback' => [ $this, 'verify_subscription_key' ],
                 ],
             ]
         );
+    }
+
+    // The key's meta name is also used by prayer fuel posts for their day number, so the post must be a subscription.
+    public function verify_subscription_key( WP_REST_Request $request ){
+        $magic = new DT_Magic_URL( $this->root );
+        if ( !$magic->verify_rest_endpoint_permissions_on_post( $request ) ){
+            return false;
+        }
+        $params = $request->get_params();
+        return get_post_type( (int) ( $params['parts']['post_id'] ?? 0 ) ) === $this->post_type;
     }
 
     public function campaign_info( WP_REST_Request $request ) {

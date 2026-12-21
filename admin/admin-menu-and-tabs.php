@@ -109,6 +109,9 @@ class DT_Prayer_Campaigns_Menu {
             }
         }
         $campaign_id = isset( $_GET['campaign'] ) ? sanitize_key( wp_unslash( $_GET['campaign'] ) ) : null;
+        if ( !empty( $campaign_id ) && !DT_Posts::can_update( 'campaigns', (int) $campaign_id ) ){
+            wp_die( 'You do not have permission to edit this campaign.' );
+        }
 //        $porch = $this->porch_selector->get_selected_porch_loader();
 //        $porch_admin = $porch->load_admin();
 

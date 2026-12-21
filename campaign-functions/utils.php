@@ -136,12 +136,27 @@ function dt_campaign_get_current_lang( $lang = 'en_US' ): string {
     if ( defined( 'PORCH_DEFAULT_LANGUAGE' ) ){
         $lang = PORCH_DEFAULT_LANGUAGE;
     }
+    $requested_lang = '';
     if ( isset( $_GET['lang'] ) && !empty( $_GET['lang'] ) ){
-        $lang = sanitize_text_field( wp_unslash( $_GET['lang'] ) );
+        $requested_lang = sanitize_text_field( wp_unslash( $_GET['lang'] ) );
     } elseif ( isset( $_COOKIE['dt-magic-link-lang'] ) && !empty( $_COOKIE['dt-magic-link-lang'] ) ){
-        $lang = sanitize_text_field( wp_unslash( $_COOKIE['dt-magic-link-lang'] ) );
+        $requested_lang = sanitize_text_field( wp_unslash( $_COOKIE['dt-magic-link-lang'] ) );
+    }
+    if ( dt_campaign_is_valid_lang( $requested_lang ) ){
+        $lang = $requested_lang;
     }
     return $lang;
+}
+
+/**
+ * Only locale codes such as en, en_US or zh-Hant: the value is printed in attributes and shortcodes.
+ */
+function dt_campaign_is_valid_lang( $lang ): bool {
+    return is_string( $lang ) && preg_match( '/^[a-zA-Z]{2,3}(?:[_-][a-zA-Z0-9]{2,8})*$/', $lang ) === 1;
+}
+
+function dt_campaign_is_valid_timezone( $timezone ): bool {
+    return is_string( $timezone ) && in_array( $timezone, DateTimeZone::listIdentifiers( DateTimeZone::ALL_WITH_BC ), true );
 }
 
 function dt_campaign_set_translation( $lang ){
@@ -177,9 +192,9 @@ function dt_campaign_custom_dir_attr( $lang ){
     $lang = dt_campaign_get_current_lang();
 
     $dir = DT_Campaign_Languages::get_language_direction( $lang );
-    $dir_attr = 'dir="' . $dir . '"';
+    $dir_attr = 'dir="' . esc_attr( $dir ) . '"';
 
-    return 'lang="' . $lang .'" ' .$dir_attr;
+    return 'lang="' . esc_attr( $lang ) .'" ' .$dir_attr;
 }
 
 /**

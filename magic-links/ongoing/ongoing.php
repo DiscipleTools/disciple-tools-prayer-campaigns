@@ -173,11 +173,11 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         }
 
 
-        $message = wp_kses_post( $request->get_params()['message'] );
+        $message = self::strip_mentions( wp_kses_post( $request->get_params()['message'] ) );
 
-        $name = $params['name'];
-        $email = $params['email'];
-        $campaign_id = $params['campaign_id'];
+        $name = self::strip_mentions( $params['name'] );
+        $email = self::strip_mentions( $params['email'] );
+        $campaign_id = (int) $params['parts']['post_id']; //has been verified in verify_rest_endpoint_permissions_on_post()
         $campaign_fields = DT_Campaign_Landing_Settings::get_campaign( $campaign_id );
 
         $campaign_url = DT_Campaign_Landing_Settings::get_landing_page_url( $campaign_id );
@@ -204,13 +204,18 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
 
         $added_comment = DT_Posts::add_post_comment( 'campaigns', $campaign_id, $mention . $comment, 'contact_us', $args, false );
 
-        $subs = DT_Posts::list_posts( 'subscriptions', [ 'campaigns' => [ $campaign_id ], 'contact_email' => [ $params['email'] ] ], false );
+        $subs = DT_Posts::list_posts( 'subscriptions', [ 'campaigns' => [ $campaign_id ], 'contact_email' => [ '^' . $params['email'] ] ], false );
         if ( sizeof( $subs['posts'] ) === 1 ){
             DT_Posts::add_post_comment( 'subscriptions', $subs['posts'][0]['ID'], $comment, 'contact_us', [], false, true );
         }
         do_action( 'campaign_contact_us', $campaign_id, $name, $email, $message );
 
         return $added_comment;
+    }
+
+    // Visitor text must not @mention D.T users.
+    private static function strip_mentions( $text ){
+        return preg_replace( '/@\[([^\]]*)\]\((\d+)\)/', '@$1', (string) $text );
     }
 
     public function add_story( WP_REST_Request $request ) {
@@ -247,10 +252,10 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
             }
         }
 
-        $params['story'] = wp_kses_post( $request->get_params()['story'] );
+        $params['story'] = self::strip_mentions( wp_kses_post( $request->get_params()['story'] ) );
+        $params['email'] = self::strip_mentions( $params['email'] );
 
-        $campaign_fields = DT_Campaign_Landing_Settings::get_campaign( $params['campaign_id'] );
-        $post_id = $campaign_fields['ID'];
+        $post_id = (int) $params['parts']['post_id']; //has been verified in verify_rest_endpoint_permissions_on_post()
         $campaign_url = DT_Campaign_Landing_Settings::get_landing_page_url( $post_id );
 
         $mention = '';
@@ -274,7 +279,7 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         $comment = "\n" . 'You received a Story feedback on ' . $campaign_url . '/stats, submitted by ' . $params['email'] . ": \n\n" . $params['story'];
         DT_Posts::add_post_comment( 'campaigns', $post_id, $mention . $comment, 'stories', $args, false );
 
-        $subs = DT_Posts::list_posts( 'subscriptions', [ 'campaigns' => [ $post_id ], 'contact_email' => [ $params['email'] ] ], false );
+        $subs = DT_Posts::list_posts( 'subscriptions', [ 'campaigns' => [ $post_id ], 'contact_email' => [ '^' . $params['email'] ] ], false );
         if ( sizeof( $subs['posts'] ) === 1 ){
             DT_Posts::add_post_comment( 'subscriptions', $subs['posts'][0]['ID'], $comment, 'stories', [], false, true );
         }
@@ -442,7 +447,7 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         if ( empty( $params['selected_times'] ) && empty( $params['recurring_signups'] ) ) {
             return new WP_Error( __METHOD__, 'Missing times and locations', [ 'status' => 400 ] );
         }
-        if ( !isset( $params['timezone'] ) || empty( $params['timezone'] ) ) {
+        if ( !isset( $params['timezone'] ) || !dt_campaign_is_valid_timezone( $params['timezone'] ) ) {
             return new WP_Error( __METHOD__, 'Missing timezone', [ 'status' => 400 ] );
         }
 //        if ( !isset( $params['code'] ) || empty( $params['code'] ) ) {
@@ -456,14 +461,18 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
 //        }
 
         $email = $params['email'];
+        if ( !is_string( $email ) || !is_email( $email ) ){
+            return new WP_Error( __METHOD__, 'Invalid email', [ 'status' => 400 ] );
+        }
         $title = $params['name'];
         if ( empty( $title ) ) {
             $title = $email;
         }
 
+        // "^" makes the theme match the whole address instead of a substring.
         $existing_posts = DT_Posts::list_posts( 'subscriptions', [
             'campaigns' => [ $campaign_id ],
-            'contact_email' => [ $email ]
+            'contact_email' => [ '^' . $email ]
         ], false );
 
         $activation_code = '';
@@ -471,7 +480,11 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
             $subscriber_id = $existing_posts['posts'][0]['ID'];
             $status = get_post_meta( $subscriber_id, 'status', true );
             if ( $status === 'pending' ){
-                DT_PRayer_Campaigns_Send_Email::send_verification( $email, $campaign_id, $subscriber_id );
+                $existing_subscriber = DT_Posts::get_post( 'subscriptions', $subscriber_id, true, false );
+                $stored_email = $existing_subscriber['contact_email'][0]['value'] ?? '';
+                if ( !empty( $stored_email ) ){
+                    DT_PRayer_Campaigns_Send_Email::send_verification( $stored_email, $campaign_id, $subscriber_id );
+                }
                 return new WP_Error( 'activate_account', 'Please activate your account before adding more times', [ 'status' => 400 ] );
             }
             $added_times = DT_Subscriptions::add_subscriber_times( $campaign_id, $subscriber_id, $params['selected_times'] ?? [] );

@@ -190,6 +190,10 @@ class DT_Prayer_Campaign_Magic_Link extends DT_Magic_Url_Base {
         if ( !isset( $params['number'] ) || !is_numeric( $params['number'] ) ){
             return false;
         }
+        $params['number'] = (int) $params['number'];
+        if ( $params['number'] < 1 || $params['number'] > 1000 ){
+            return false;
+        }
         $campaign = DT_Campaign_Landing_Settings::get_campaign( $params['campaign_id'] );
         if ( empty( $campaign ) ){
             return false;

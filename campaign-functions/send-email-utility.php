@@ -25,7 +25,7 @@ class DT_Prayer_Campaigns_Send_Email {
 
         $sent = wp_mail( $to, $subject, $message, $headers, $attachments );
         if ( ! $sent ){
-            dt_write_log( __METHOD__ . ': Unable to send email to: ' . $to );
+            dt_write_log( __METHOD__ . ': Unable to send email for campaign ' . $campaign_id );
         }
         return $sent;
     }
@@ -104,7 +104,41 @@ class DT_Prayer_Campaigns_Send_Email {
 
         $sent = self::send_prayer_campaign_email( $email, $subject, $full_email, [], [], $campaign_id );
         if ( !$sent ){
-            dt_write_log( __METHOD__ . ': Unable to send email. ' . $email );
+            dt_write_log( __METHOD__ . ': Unable to send email to subscriber ' . $subscriber_id );
+        }
+        return $sent;
+    }
+
+    public static function send_email_change_verification( $subscriber_id, $new_email, $code ){
+        $subscriber = DT_Posts::get_post( 'subscriptions', $subscriber_id, true, false );
+        if ( is_wp_error( $subscriber ) ){
+            return false;
+        }
+        self::switch_email_locale( $subscriber['lang'] ?? null );
+        $campaign_id = $subscriber['campaigns'][0]['ID'] ?? null;
+
+        $verify_link = trailingslashit( site_url() ) . 'wp-json/subscriptions_app/v1/manage/verify-email-change?id=' . $subscriber_id . '&code=' . $code;
+
+        $subject = __( 'Confirm your new email address', 'disciple-tools-prayer-campaigns' );
+
+        $message = Campaigns_Email_Template::email_content_part( __( 'Confirm that you want to use this email address for your prayer commitments.', 'disciple-tools-prayer-campaigns' ) );
+        $message .= Campaigns_Email_Template::email_button_part(
+            __( 'Confirm Email Address', 'disciple-tools-prayer-campaigns' ),
+            $verify_link
+        );
+        $message .= Campaigns_Email_Template::email_content_part(
+            __( 'Or click this link:', 'disciple-tools-prayer-campaigns' ) . '<br>' .
+            '<a href="' . $verify_link. '">' . $verify_link . '</a>'
+        );
+        $message .= Campaigns_Email_Template::email_content_part(
+            __( 'If you did not request this email, please ignore it.', 'disciple-tools-prayer-campaigns' )
+        );
+
+        $full_email = Campaigns_Email_Template::build_campaign_email( $message, $campaign_id );
+
+        $sent = self::send_prayer_campaign_email( $new_email, $subject, $full_email, [], [], $campaign_id );
+        if ( !$sent ){
+            dt_write_log( __METHOD__ . ': Unable to send email change verification for subscriber ' . $subscriber_id );
         }
         return $sent;
     }
@@ -126,9 +160,10 @@ class DT_Prayer_Campaigns_Send_Email {
             $temp_file = wp_tempnam( $filename );
             if ( $temp_file ) {
 
-                // Swap out default .tmp file extension with .ics.
-                if ( rename( $temp_file, $filename . '.ics' ) ) {
-                    $temp_file = $filename . '.ics';
+                // Swap out default .tmp file extension with .ics, in a private folder so the attachment keeps its name.
+                $ics_dir = trailingslashit( get_temp_dir() ) . 'dt-campaign-' . wp_generate_password( 20, false );
+                if ( wp_mkdir_p( $ics_dir ) && rename( $temp_file, $ics_dir . '/' . $filename . '.ics' ) ) {
+                    $temp_file = $ics_dir . '/' . $filename . '.ics';
 
                     // Save calendar content into temp file.
                     if ( WP_Filesystem( request_filesystem_credentials( '' ) ) ) {
@@ -247,7 +282,13 @@ class DT_Prayer_Campaigns_Send_Email {
 
         $sent = self::send_prayer_campaign_email( $to, $subject, $full_email, [], $attachments, $campaign_id );
         if ( ! $sent ){
-            dt_write_log( __METHOD__ . ': Unable to send email. ' . $to );
+            dt_write_log( __METHOD__ . ': Unable to send email to subscriber ' . $subscriber_id );
+        }
+        global $wp_filesystem;
+        foreach ( $attachments as $attachment ){
+            if ( $wp_filesystem && strpos( basename( dirname( $attachment ) ), 'dt-campaign-' ) === 0 ){
+                $wp_filesystem->delete( dirname( $attachment ), true );
+            }
         }
         return $sent;
     }
@@ -332,13 +373,16 @@ class DT_Prayer_Campaigns_Send_Email {
         // get post id for campaign
         global $wpdb;
         $email = trim( $email );
+        if ( !is_email( $email ) ){
+            return;
+        }
         $key_name = 'public_key';
         if ( method_exists( 'DT_Magic_URL', 'get_public_key_meta_key' ) ){
             $key_name = DT_Magic_URL::get_public_key_meta_key( 'subscriptions_app', 'manage' );
         }
         //find subscribers management links for the email and campaign provided
-        $keys = $wpdb->get_col(  $wpdb->prepare( "
-            SELECT pk.meta_value as public_key
+        $keys = $wpdb->get_results(  $wpdb->prepare( "
+            SELECT pk.meta_value as public_key, pm.meta_value as email
             FROM $wpdb->p2p p2
             JOIN $wpdb->postmeta pm ON ( pm.post_id=p2.p2p_to AND pm.meta_key LIKE %s AND pm.meta_key NOT LIKE %s )
             JOIN $wpdb->postmeta pk ON ( pk.post_id=p2.p2p_to AND pk.meta_key = %s )
@@ -350,12 +394,13 @@ class DT_Prayer_Campaigns_Send_Email {
             $key_name,
             $campaign_id,
             $email
-        ) );
+        ), ARRAY_A );
 
         $subject = 'Access to your prayer commitments!';
 
         if ( ! empty( $keys ) ) {
-            foreach ( $keys as $public_key ) {
+            foreach ( $keys as $key_row ) {
+                $public_key = $key_row['public_key'];
                 $message = Campaigns_Email_Template::email_greeting_part( 'Thank you for praying with us.' );
                 $message .= Campaigns_Email_Template::email_content_part( 'Here is the link you requested to your prayer commitments:' );
                 $message .= Campaigns_Email_Template::email_content_part( '<a href="'. trailingslashit( site_url() ) . 'subscriptions_app/manage/' . $public_key.'">Link to your commitments!</a>' );
@@ -365,9 +410,10 @@ class DT_Prayer_Campaigns_Send_Email {
 
                 $full_email = Campaigns_Email_Template::build_campaign_email( $message, $campaign_id );
 
-                $sent = self::send_prayer_campaign_email( $email, $subject, $full_email, [], [], $campaign_id );
+                // Send to the address on file: the lookup ignores case and accents.
+                $sent = self::send_prayer_campaign_email( $key_row['email'], $subject, $full_email, [], [], $campaign_id );
                 if ( ! $sent ){
-                    dt_write_log( __METHOD__ . ': Unable to send email. ' . $email );
+                    dt_write_log( __METHOD__ . ': Unable to send account access email for campaign ' . $campaign_id );
                 }
             }
         } else {
@@ -377,7 +423,7 @@ class DT_Prayer_Campaigns_Send_Email {
 
             $sent = self::send_prayer_campaign_email( $email, $subject, $full_email, [], [], $campaign_id );
             if ( ! $sent ){
-                dt_write_log( __METHOD__ . ': Unable to send email. ' . $email );
+                dt_write_log( __METHOD__ . ': Unable to send account access email for campaign ' . $campaign_id );
             }
         }
     }
@@ -472,7 +518,7 @@ class DT_Prayer_Campaigns_Send_Email {
 
         $sent = self::send_prayer_campaign_email( $to, $subject, $full_email, [], [], $campaign_id );
         if ( !$sent ){
-            dt_write_log( __METHOD__ . ': Unable to send email. ' . $to );
+            dt_write_log( __METHOD__ . ': Unable to send email to subscriber ' . $subscriber_id );
         } else {
             DT_Posts::update_post( 'subscriptions', $subscriber_id, [ 'tags' => [ 'values' => [ [ 'value' => 'end_of_campaign_email_' . $campaign_id ] ] ] ], true, false );
             DT_Posts::add_post_comment( 'subscribers', $subscriber_id, 'Sent end of campaign email', 'comment', [], false, true );

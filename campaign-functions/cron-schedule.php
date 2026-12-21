@@ -89,7 +89,13 @@ function dt_prayer_campaign_prayer_time_reminder(){
             if ( is_wp_error( $record ) ){
                 continue;
             }
-            $sent = DT_Prayer_Campaigns_Send_Email::send_prayer_time_reminder( $subscriber_id, $reports, $campaign_id );
+            // One bad record (e.g. an unknown timezone) must not stop reminders for everyone else.
+            try {
+                $sent = DT_Prayer_Campaigns_Send_Email::send_prayer_time_reminder( $subscriber_id, $reports, $campaign_id );
+            } catch ( Throwable $e ) {
+                dt_write_log( __METHOD__ . ': Reminder failed for subscriber ' . $subscriber_id . ': ' . $e->getMessage() );
+                continue;
+            }
 
             if ( ! $sent ){
                 dt_write_log( __METHOD__ . ': Unable to send email to ' . $subscriber_id . '. Subscriber: ' . $subscriber_id );
@@ -165,7 +171,12 @@ function dt_invitation_to_renew_subscription(){
 
         $rc = new Recurring_Signups( $row['post_id'], $row['parent_id'] );
         $signups = $rc->get_recurring_signups();
-        $sent = DT_Prayer_Campaigns_Send_Email::send_resubscribe_tickler( $row['post_id'], $row['parent_id'], $signups );
+        try {
+            $sent = DT_Prayer_Campaigns_Send_Email::send_resubscribe_tickler( $row['post_id'], $row['parent_id'], $signups );
+        } catch ( Throwable $e ) {
+            dt_write_log( __METHOD__ . ': Renewal email failed for subscriber ' . $row['post_id'] . ': ' . $e->getMessage() );
+            continue;
+        }
         if ( $sent ){
             foreach ( $signups as $signup ){
                 if ( $signup['last'] < $three_weeks_in_future && $signup['last'] > $now ){

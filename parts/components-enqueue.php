@@ -101,6 +101,7 @@ function dt_campaigns_register_scripts( $atts, $campaign_id ){
                     'Advanced Settings' => __( 'Advanced Settings', 'disciple-tools-prayer-campaigns' ),
                     'show' => __( 'show', 'disciple-tools-prayer-campaigns' ),
                     'Delete this account and all the scheduled prayer times' => __( 'Delete this account and all the scheduled prayer times', 'disciple-tools-prayer-campaigns' ),
+                    'Check your new email address to confirm the change.' => __( 'Check your new email address to confirm the change.', 'disciple-tools-prayer-campaigns' ),
                     'So sorry. Something went wrong. Please, contact us to help you through it, or just try again.' => __( 'So sorry. Something went wrong. Please, contact us to help you through it, or just try again.', 'disciple-tools-prayer-campaigns' ),
                     'Your account has been deleted!' => __( 'Your account has been deleted!', 'disciple-tools-prayer-campaigns' ),
                     'Thank you for praying with us.' => __( 'Thank you for praying with us.', 'disciple-tools-prayer-campaigns' ),

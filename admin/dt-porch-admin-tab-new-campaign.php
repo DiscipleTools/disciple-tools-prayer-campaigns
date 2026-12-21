@@ -19,6 +19,9 @@ class DT_Porch_Admin_Tab_New_Campaign extends DT_Porch_Admin_Tab_Base {
         if ( !isset( $_POST['dt_prayer_campaigns_new_campaign_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['dt_prayer_campaigns_new_campaign_nonce'] ) ), 'dt_prayer_campaigns_new_campaign' ) ) {
             return;
         }
+        if ( !current_user_can( 'create_campaigns' ) ){
+            return;
+        }
         $post_args = dt_recursive_sanitize_array( $_POST );
         if ( !isset( $post_args['campaign_name'], $post_args['wizard_type'], $post_args['campaign_start_date'], $post_args['campaign_languages'] ) ){
             return;
@@ -69,7 +72,7 @@ class DT_Porch_Admin_Tab_New_Campaign extends DT_Porch_Admin_Tab_Base {
         }
 
         $default_campaign = get_option( 'dt_campaign_selected_campaign', false );
-        if ( empty( $default_campaign ) || isset( $post_args['default_campaign'] ) ){
+        if ( empty( $default_campaign ) || ( isset( $post_args['default_campaign'] ) && current_user_can( 'update_any_campaigns' ) ) ){
             update_option( 'dt_campaign_selected_campaign', $new_campaign['ID'] );
         }
         wp_safe_redirect( admin_url( 'admin.php?page=dt_prayer_campaigns&tab=campaign_landing&campaign=' . $new_campaign['ID'] ) );

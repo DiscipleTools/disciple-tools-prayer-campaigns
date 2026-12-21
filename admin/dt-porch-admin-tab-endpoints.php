@@ -31,6 +31,9 @@ class Porch_Admin_Endpoints {
         if ( isset( $params['new_name'], $params['campaign_id'] ) ) {
             $new_name = $params['new_name'];
             $campaign_id = $params['campaign_id'];
+            if ( !DT_Posts::can_view( 'campaigns', (int) $campaign_id ) ){
+                return new WP_Error( __METHOD__, 'You do not have permission to clone this campaign.', [ 'status' => 403 ] );
+            }
             $campaign = DT_Campaign_Landing_Settings::get_campaign( $campaign_id );
             $campaign_field_settings = apply_filters( 'dt_custom_fields_settings', Disciple_Tools_Post_Type_Template::get_base_post_type_fields(), 'campaigns' );
 

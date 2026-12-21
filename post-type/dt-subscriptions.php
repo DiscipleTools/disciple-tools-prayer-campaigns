@@ -16,9 +16,6 @@ class DT_Subscriptions {
             ]
         );
 
-        $user = wp_get_current_user();
-        $user->add_cap( 'create_subscriptions' );
-
         $hash = dt_create_unique_key();
 
 
@@ -298,9 +295,19 @@ class DT_Subscriptions {
         return (int) $a;
     }
 
+    private static function is_subscriber_recurring_signup( $report, $subscriber_id ){
+        return !empty( $report )
+            && $report['post_type'] === 'subscriptions'
+            && $report['type'] === 'recurring_signup'
+            && (int) $report['post_id'] === (int) $subscriber_id;
+    }
+
     public static function delete_recurring_signup( $subscriber_id, $recurring_signup_report_id ){
         global $wpdb;
         $recurring_signup = Disciple_Tools_Reports::get( $recurring_signup_report_id, 'id' );
+        if ( !self::is_subscriber_recurring_signup( $recurring_signup, $subscriber_id ) ){
+            return new WP_Error( __METHOD__, 'Missing recurring signup', [ 'status' => 400 ] );
+        }
         $campaign_id = $recurring_signup['parent_id'];
         //delete the report
         $wpdb->delete( $wpdb->dt_reports, [ 'id' => $recurring_signup_report_id ] );
@@ -327,7 +334,7 @@ class DT_Subscriptions {
             return new WP_Error( __METHOD__, 'Missing parameters', [ 'status' => 400 ] );
         }
         $recurring_signup = Disciple_Tools_Reports::get( $recurring_signup_report_id, 'id' );
-        if ( empty( $recurring_signup ) ){
+        if ( !self::is_subscriber_recurring_signup( $recurring_signup, $subscriber_id ) ){
             return new WP_Error( __METHOD__, 'Missing recurring signup', [ 'status' => 400 ] );
         }
 
