@@ -173,11 +173,11 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         }
 
 
-        $message = wp_kses_post( $request->get_params()['message'] );
+        $message = self::strip_mentions( wp_kses_post( $request->get_params()['message'] ) );
 
-        $name = $params['name'];
-        $email = $params['email'];
-        $campaign_id = $params['campaign_id'];
+        $name = self::strip_mentions( $params['name'] );
+        $email = self::strip_mentions( $params['email'] );
+        $campaign_id = (int) $params['parts']['post_id']; //has been verified in verify_rest_endpoint_permissions_on_post()
         $campaign_fields = DT_Campaign_Landing_Settings::get_campaign( $campaign_id );
 
         $campaign_url = DT_Campaign_Landing_Settings::get_landing_page_url( $campaign_id );
@@ -211,6 +211,11 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         do_action( 'campaign_contact_us', $campaign_id, $name, $email, $message );
 
         return $added_comment;
+    }
+
+    // Visitor text must not @mention D.T users.
+    private static function strip_mentions( $text ){
+        return preg_replace( '/@\[([^\]]*)\]\((\d+)\)/', '@$1', (string) $text );
     }
 
     public function add_story( WP_REST_Request $request ) {
@@ -247,10 +252,10 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
             }
         }
 
-        $params['story'] = wp_kses_post( $request->get_params()['story'] );
+        $params['story'] = self::strip_mentions( wp_kses_post( $request->get_params()['story'] ) );
+        $params['email'] = self::strip_mentions( $params['email'] );
 
-        $campaign_fields = DT_Campaign_Landing_Settings::get_campaign( $params['campaign_id'] );
-        $post_id = $campaign_fields['ID'];
+        $post_id = (int) $params['parts']['post_id']; //has been verified in verify_rest_endpoint_permissions_on_post()
         $campaign_url = DT_Campaign_Landing_Settings::get_landing_page_url( $post_id );
 
         $mention = '';
