@@ -366,13 +366,16 @@ class DT_Prayer_Campaigns_Send_Email {
         // get post id for campaign
         global $wpdb;
         $email = trim( $email );
+        if ( !is_email( $email ) ){
+            return;
+        }
         $key_name = 'public_key';
         if ( method_exists( 'DT_Magic_URL', 'get_public_key_meta_key' ) ){
             $key_name = DT_Magic_URL::get_public_key_meta_key( 'subscriptions_app', 'manage' );
         }
         //find subscribers management links for the email and campaign provided
-        $keys = $wpdb->get_col(  $wpdb->prepare( "
-            SELECT pk.meta_value as public_key
+        $keys = $wpdb->get_results(  $wpdb->prepare( "
+            SELECT pk.meta_value as public_key, pm.meta_value as email
             FROM $wpdb->p2p p2
             JOIN $wpdb->postmeta pm ON ( pm.post_id=p2.p2p_to AND pm.meta_key LIKE %s AND pm.meta_key NOT LIKE %s )
             JOIN $wpdb->postmeta pk ON ( pk.post_id=p2.p2p_to AND pk.meta_key = %s )
@@ -384,12 +387,13 @@ class DT_Prayer_Campaigns_Send_Email {
             $key_name,
             $campaign_id,
             $email
-        ) );
+        ), ARRAY_A );
 
         $subject = 'Access to your prayer commitments!';
 
         if ( ! empty( $keys ) ) {
-            foreach ( $keys as $public_key ) {
+            foreach ( $keys as $key_row ) {
+                $public_key = $key_row['public_key'];
                 $message = Campaigns_Email_Template::email_greeting_part( 'Thank you for praying with us.' );
                 $message .= Campaigns_Email_Template::email_content_part( 'Here is the link you requested to your prayer commitments:' );
                 $message .= Campaigns_Email_Template::email_content_part( '<a href="'. trailingslashit( site_url() ) . 'subscriptions_app/manage/' . $public_key.'">Link to your commitments!</a>' );
@@ -399,9 +403,10 @@ class DT_Prayer_Campaigns_Send_Email {
 
                 $full_email = Campaigns_Email_Template::build_campaign_email( $message, $campaign_id );
 
-                $sent = self::send_prayer_campaign_email( $email, $subject, $full_email, [], [], $campaign_id );
+                // Send to the address on file: the lookup ignores case and accents.
+                $sent = self::send_prayer_campaign_email( $key_row['email'], $subject, $full_email, [], [], $campaign_id );
                 if ( ! $sent ){
-                    dt_write_log( __METHOD__ . ': Unable to send email. ' . $email );
+                    dt_write_log( __METHOD__ . ': Unable to send email. ' . $key_row['email'] );
                 }
             }
         } else {
