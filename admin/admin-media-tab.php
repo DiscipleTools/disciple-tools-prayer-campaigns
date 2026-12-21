@@ -38,7 +38,6 @@ class DT_Prayer_Campaigns_Media_Tab {
         return $list;
     }
     public function add_additional_mime_types( $mime_types ){
-        $mime_types['svg'] = 'image/svg+xml'; //Adding svg extension
         $mime_types['psd'] = 'image/vnd.adobe.photoshop'; //Adding photoshop files
         $mime_types['pdf'] = 'application/pdf'; //Adding photoshop files
         $mime_types['docx'] = 'application/vnd.openxmlformats-'; //Adding photoshop files
