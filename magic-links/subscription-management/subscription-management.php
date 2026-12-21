@@ -554,7 +554,7 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
 
     private function delete_subscription( $post_id, $report_id ){
         $sub = Disciple_Tools_Reports::get( $report_id, 'id' );
-        if ( empty( $sub ) ){
+        if ( empty( $sub ) || $sub['post_type'] !== 'subscriptions' || (int) $sub['post_id'] !== (int) $post_id ){
             return new WP_Error( __METHOD__, 'Missing subscription record', [ 'status' => 400 ] );
         }
 
@@ -625,6 +625,10 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
         if ( !isset( $params['time'] ) ){
             return false;
         }
+        $report = Disciple_Tools_Reports::get( $params['report_id'] ?? 0, 'id' );
+        if ( empty( $report ) || $report['post_type'] !== 'subscriptions' || (int) $report['post_id'] !== (int) $post_id ){
+            return new WP_Error( __METHOD__, 'Missing subscription record', [ 'status' => 400 ] );
+        }
 
         global $wpdb;
         $wpdb->query( $wpdb->prepare( "
@@ -637,7 +641,6 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
             AND time_begin >= %d
         ", (int) $params['offset'], (int) $params['offset'], (int) $post_id, (int) $params['report_id'], time() ) );
 
-        $report = Disciple_Tools_Reports::get( $params['report_id'], 'id' );
         $report['payload'] = maybe_unserialize( $report['payload'] );
         $report['payload']['time'] = $params['time'];
         $report['time_begin'] += (int) $params['offset'];
