@@ -25,7 +25,7 @@ class DT_Prayer_Campaigns_Send_Email {
 
         $sent = wp_mail( $to, $subject, $message, $headers, $attachments );
         if ( ! $sent ){
-            dt_write_log( __METHOD__ . ': Unable to send email to: ' . $to );
+            dt_write_log( __METHOD__ . ': Unable to send email for campaign ' . $campaign_id );
         }
         return $sent;
     }
@@ -104,7 +104,7 @@ class DT_Prayer_Campaigns_Send_Email {
 
         $sent = self::send_prayer_campaign_email( $email, $subject, $full_email, [], [], $campaign_id );
         if ( !$sent ){
-            dt_write_log( __METHOD__ . ': Unable to send email. ' . $email );
+            dt_write_log( __METHOD__ . ': Unable to send email to subscriber ' . $subscriber_id );
         }
         return $sent;
     }
@@ -282,7 +282,7 @@ class DT_Prayer_Campaigns_Send_Email {
 
         $sent = self::send_prayer_campaign_email( $to, $subject, $full_email, [], $attachments, $campaign_id );
         if ( ! $sent ){
-            dt_write_log( __METHOD__ . ': Unable to send email. ' . $to );
+            dt_write_log( __METHOD__ . ': Unable to send email to subscriber ' . $subscriber_id );
         }
         global $wp_filesystem;
         foreach ( $attachments as $attachment ){
@@ -413,7 +413,7 @@ class DT_Prayer_Campaigns_Send_Email {
                 // Send to the address on file: the lookup ignores case and accents.
                 $sent = self::send_prayer_campaign_email( $key_row['email'], $subject, $full_email, [], [], $campaign_id );
                 if ( ! $sent ){
-                    dt_write_log( __METHOD__ . ': Unable to send email. ' . $key_row['email'] );
+                    dt_write_log( __METHOD__ . ': Unable to send account access email for campaign ' . $campaign_id );
                 }
             }
         } else {
@@ -423,7 +423,7 @@ class DT_Prayer_Campaigns_Send_Email {
 
             $sent = self::send_prayer_campaign_email( $email, $subject, $full_email, [], [], $campaign_id );
             if ( ! $sent ){
-                dt_write_log( __METHOD__ . ': Unable to send email. ' . $email );
+                dt_write_log( __METHOD__ . ': Unable to send account access email for campaign ' . $campaign_id );
             }
         }
     }
@@ -518,7 +518,7 @@ class DT_Prayer_Campaigns_Send_Email {
 
         $sent = self::send_prayer_campaign_email( $to, $subject, $full_email, [], [], $campaign_id );
         if ( !$sent ){
-            dt_write_log( __METHOD__ . ': Unable to send email. ' . $to );
+            dt_write_log( __METHOD__ . ': Unable to send email to subscriber ' . $subscriber_id );
         } else {
             DT_Posts::update_post( 'subscriptions', $subscriber_id, [ 'tags' => [ 'values' => [ [ 'value' => 'end_of_campaign_email_' . $campaign_id ] ] ] ], true, false );
             DT_Posts::add_post_comment( 'subscribers', $subscriber_id, 'Sent end of campaign email', 'comment', [], false, true );
