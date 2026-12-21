@@ -160,9 +160,10 @@ class DT_Prayer_Campaigns_Send_Email {
             $temp_file = wp_tempnam( $filename );
             if ( $temp_file ) {
 
-                // Swap out default .tmp file extension with .ics.
-                if ( rename( $temp_file, $filename . '.ics' ) ) {
-                    $temp_file = $filename . '.ics';
+                // Swap out default .tmp file extension with .ics, in a private folder so the attachment keeps its name.
+                $ics_dir = trailingslashit( get_temp_dir() ) . 'dt-campaign-' . wp_generate_password( 20, false );
+                if ( wp_mkdir_p( $ics_dir ) && rename( $temp_file, $ics_dir . '/' . $filename . '.ics' ) ) {
+                    $temp_file = $ics_dir . '/' . $filename . '.ics';
 
                     // Save calendar content into temp file.
                     if ( WP_Filesystem( request_filesystem_credentials( '' ) ) ) {
@@ -282,6 +283,12 @@ class DT_Prayer_Campaigns_Send_Email {
         $sent = self::send_prayer_campaign_email( $to, $subject, $full_email, [], $attachments, $campaign_id );
         if ( ! $sent ){
             dt_write_log( __METHOD__ . ': Unable to send email. ' . $to );
+        }
+        global $wp_filesystem;
+        foreach ( $attachments as $attachment ){
+            if ( $wp_filesystem && strpos( basename( dirname( $attachment ) ), 'dt-campaign-' ) === 0 ){
+                $wp_filesystem->delete( dirname( $attachment ), true );
+            }
         }
         return $sent;
     }
