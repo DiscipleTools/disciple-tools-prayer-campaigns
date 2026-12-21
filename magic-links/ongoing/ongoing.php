@@ -204,7 +204,7 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
 
         $added_comment = DT_Posts::add_post_comment( 'campaigns', $campaign_id, $mention . $comment, 'contact_us', $args, false );
 
-        $subs = DT_Posts::list_posts( 'subscriptions', [ 'campaigns' => [ $campaign_id ], 'contact_email' => [ $params['email'] ] ], false );
+        $subs = DT_Posts::list_posts( 'subscriptions', [ 'campaigns' => [ $campaign_id ], 'contact_email' => [ '^' . $params['email'] ] ], false );
         if ( sizeof( $subs['posts'] ) === 1 ){
             DT_Posts::add_post_comment( 'subscriptions', $subs['posts'][0]['ID'], $comment, 'contact_us', [], false, true );
         }
@@ -279,7 +279,7 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         $comment = "\n" . 'You received a Story feedback on ' . $campaign_url . '/stats, submitted by ' . $params['email'] . ": \n\n" . $params['story'];
         DT_Posts::add_post_comment( 'campaigns', $post_id, $mention . $comment, 'stories', $args, false );
 
-        $subs = DT_Posts::list_posts( 'subscriptions', [ 'campaigns' => [ $post_id ], 'contact_email' => [ $params['email'] ] ], false );
+        $subs = DT_Posts::list_posts( 'subscriptions', [ 'campaigns' => [ $post_id ], 'contact_email' => [ '^' . $params['email'] ] ], false );
         if ( sizeof( $subs['posts'] ) === 1 ){
             DT_Posts::add_post_comment( 'subscriptions', $subs['posts'][0]['ID'], $comment, 'stories', [], false, true );
         }
@@ -466,9 +466,10 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
             $title = $email;
         }
 
+        // "^" makes the theme match the whole address instead of a substring.
         $existing_posts = DT_Posts::list_posts( 'subscriptions', [
             'campaigns' => [ $campaign_id ],
-            'contact_email' => [ $email ]
+            'contact_email' => [ '^' . $email ]
         ], false );
 
         $activation_code = '';
@@ -476,7 +477,11 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
             $subscriber_id = $existing_posts['posts'][0]['ID'];
             $status = get_post_meta( $subscriber_id, 'status', true );
             if ( $status === 'pending' ){
-                DT_PRayer_Campaigns_Send_Email::send_verification( $email, $campaign_id, $subscriber_id );
+                $existing_subscriber = DT_Posts::get_post( 'subscriptions', $subscriber_id, true, false );
+                $stored_email = $existing_subscriber['contact_email'][0]['value'] ?? '';
+                if ( !empty( $stored_email ) ){
+                    DT_PRayer_Campaigns_Send_Email::send_verification( $stored_email, $campaign_id, $subscriber_id );
+                }
                 return new WP_Error( 'activate_account', 'Please activate your account before adding more times', [ 'status' => 400 ] );
             }
             $added_times = DT_Subscriptions::add_subscriber_times( $campaign_id, $subscriber_id, $params['selected_times'] ?? [] );
