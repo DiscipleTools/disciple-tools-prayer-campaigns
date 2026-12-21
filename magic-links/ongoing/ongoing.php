@@ -289,10 +289,16 @@ class DT_Prayer_Campaign_Ongoing_Magic_Link extends DT_Magic_Url_Base {
         if ( !isset( $params['id'], $params['code'] ) ){
             return new WP_Error( __METHOD__, 'Missing params', [ 'status' => 400 ] );
         }
-        // Validate the activation code FIRST, for ALL statuses, before fetching the record or
-        // emitting any account link. An already-active record is no exception.
+        // Check the code before any account link is emitted.
         $saved_code = get_post_meta( $params['id'], 'activation_code', true );
         if ( empty( $saved_code ) || ! is_string( $params['code'] ) || ! hash_equals( (string) $saved_code, (string) $params['code'] ) ) {
+            // Activation clears the code, so a reused verify link lands on the campaign page, never the account.
+            if ( get_post_type( (int) $params['id'] ) === 'subscriptions' && get_post_meta( $params['id'], 'status', true ) === 'active' ){
+                $subscriber = DT_Posts::get_post( 'subscriptions', (int) $params['id'], true, false );
+                $campaign_id = !is_wp_error( $subscriber ) ? ( $subscriber['campaigns'][0]['ID'] ?? null ) : null;
+                wp_redirect( $campaign_id ? DT_Campaign_Landing_Settings::get_landing_page_url( $campaign_id ) : DT_Campaign_Landing_Settings::get_landing_root_url() );
+                exit;
+            }
             return new WP_Error( __METHOD__, 'Invalid Code', [ 'status' => 401 ] );
         }
 
