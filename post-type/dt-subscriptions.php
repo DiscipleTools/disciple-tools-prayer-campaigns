@@ -16,9 +16,6 @@ class DT_Subscriptions {
             ]
         );
 
-        $user = wp_get_current_user();
-        $user->add_cap( 'create_subscriptions' );
-
         $hash = dt_create_unique_key();
 
 
