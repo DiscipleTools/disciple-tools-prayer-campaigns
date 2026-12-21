@@ -435,7 +435,7 @@ class DT_Campaign_Landing_Settings {
 //        if ( !defined( 'CAMPAIGN_ID' ) && !empty( $selected_campaign ) ) {
 //            define( 'CAMPAIGN_ID', $selected_campaign );
 //        }
-        if ( empty( $selected_campaign ) ) {
+        if ( empty( $selected_campaign ) || get_post_type( (int) $selected_campaign ) !== 'campaigns' ) {
             return [];
         }
 

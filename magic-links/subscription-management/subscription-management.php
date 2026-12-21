@@ -79,8 +79,8 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
         if ( is_wp_error( $post ) ) {
             return $post;
         }
-        if ( isset( $_GET['campaign'] ) ){
-            $campaign_id = sanitize_key( wp_unslash( $_GET['campaign'] ) );
+        if ( isset( $_GET['campaign'] ) && in_array( (int) $_GET['campaign'], array_map( 'intval', array_column( $post['campaigns'] ?? [], 'ID' ) ), true ) ){
+            $campaign_id = (int) $_GET['campaign'];
         }
         if ( empty( $campaign_id ) ){
             $campaign_id = $post['campaigns'][0]['ID'];
@@ -258,8 +258,8 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
         if ( !isset( $post['campaigns'][0]['ID'] ) ){
             return false;
         }
-        if ( isset( $_GET['campaign'] ) ){
-            $campaign_id = sanitize_key( wp_unslash( $_GET['campaign'] ) );
+        if ( isset( $_GET['campaign'] ) && in_array( (int) $_GET['campaign'], array_map( 'intval', array_column( $post['campaigns'] ?? [], 'ID' ) ), true ) ){
+            $campaign_id = (int) $_GET['campaign'];
         }
         if ( empty( $campaign_id ) ){
             $campaign_id = $post['campaigns'][0]['ID'];
