@@ -68,6 +68,10 @@ class DT_Campaign_Prayer_Post_Importer {
         }
 
         foreach ( $new_posts as $i => $post ) {
+            if ( ( $post['post_type'] ?? '' ) !== CAMPAIGN_LANDING_POST_TYPE ) {
+                unset( $new_posts[$i] );
+                continue;
+            }
             $post_lang = $this->get_post_meta( $post['postmeta'], 'post_language' );
             if ( empty( $post_lang ) || !in_array( $post_lang, array_keys( $available_languages ), true ) ) {
                 continue;
