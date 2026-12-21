@@ -47,11 +47,10 @@ class DT_Campaign_Prayer_Fuel_Day_List extends WP_List_Table {
         $args = [ $campaign['ID'], CAMPAIGN_LANDING_POST_TYPE, $start_day, $end_day ];
 
         if ( isset( $_REQUEST['orderby'] ) && isset( $_REQUEST['order'] ) ) {
-            $query .= '
-                ORDER BY %2s %3s
-            ';
-            $args[] = sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) );
-            $args[] = sanitize_text_field( wp_unslash( $_REQUEST['order'] ) );
+            $orderby = sanitize_key( wp_unslash( $_REQUEST['orderby'] ) );
+            $orderby = in_array( $orderby, [ 'day', 'post_date', 'post_title' ], true ) ? $orderby : 'day';
+            $order = strtoupper( sanitize_key( wp_unslash( $_REQUEST['order'] ) ) ) === 'DESC' ? 'DESC' : 'ASC';
+            $query .= " ORDER BY $orderby $order";
         } else {
             $query .= ' ORDER BY day ASC';
         }

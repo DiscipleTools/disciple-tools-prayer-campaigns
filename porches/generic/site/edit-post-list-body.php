@@ -41,11 +41,10 @@ $query = "
 $args = [ $campaign['ID'], CAMPAIGN_LANDING_POST_TYPE, $days_string ];
 
 if ( isset( $_REQUEST['orderby'] ) && isset( $_REQUEST['order'] ) ) {
-    $query .= '
-        ORDER BY %2s %3s
-    ';
-    $args[] = sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) );
-    $args[] = sanitize_text_field( wp_unslash( $_REQUEST['order'] ) );
+    $sort_column = sanitize_key( wp_unslash( $_REQUEST['orderby'] ) );
+    $sort_column = in_array( $sort_column, [ 'day', 'post_date', 'post_title' ], true ) ? $sort_column : 'day';
+    $sort_order = strtoupper( sanitize_key( wp_unslash( $_REQUEST['order'] ) ) ) === 'DESC' ? 'DESC' : 'ASC';
+    $query .= " ORDER BY $sort_column $sort_order";
 }
 
 /* Get the prayer fuel posts with their language and day meta tags included */
