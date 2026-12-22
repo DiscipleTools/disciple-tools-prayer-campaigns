@@ -298,6 +298,13 @@ class DT_Generic_Porch_Stats {
 
             <?php if ( $current_selected_porch === 'ramadan-porch' ) {
                 $ramadan_stats = p4m_cached_api_call( 'https://prayer.tools/wp-json/dt-public/campaigns/campaigns-stats?start_date=2026-02-01&end_date=2026-05-01&focus=ramadan', 'GET', HOUR_IN_SECONDS );
+                $ramadan_stats = wp_parse_args( $ramadan_stats ?: [], [
+                    'campaigns_count' => 0,
+                    'countries_prayed_for_count' => '',
+                    'intercessors_count' => 0,
+                    'time_committed' => 0,
+                    'time_slots_count' => 0,
+                ] );
                 ?>
             <section class='section' data-stellar-background-ratio='0.2' style='padding-bottom: 0; min-height: 800px'>
                 <div class='container'>

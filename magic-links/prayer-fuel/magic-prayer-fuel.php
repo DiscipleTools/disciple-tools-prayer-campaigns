@@ -233,7 +233,7 @@ class Campaigns_Prayer_Fuel extends DT_Magic_Url_Base {
         </header>
         <!-- Header Section End -->
         <?php
-        self::display_prayer_fuel( $campaign_id, $post['lang'] );
+        self::display_prayer_fuel( $campaign_id, $post['lang'] ?? 'en_US' );
     }
 
 

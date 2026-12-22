@@ -83,7 +83,7 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
             $campaign_id = (int) $_GET['campaign'];
         }
         if ( empty( $campaign_id ) ){
-            $campaign_id = $post['campaigns'][0]['ID'];
+            $campaign_id = $post['campaigns'][0]['ID'] ?? null;
         }
         dt_campaigns_register_scripts( $this->parts, $campaign_id );
 
@@ -91,7 +91,7 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
         wp_enqueue_style( 'dt_subscription_css', DT_Prayer_Campaigns::instance()->plugin_dir_url . 'magic-links/subscription-management/subscription-management.css', [], filemtime( DT_Prayer_Campaigns::instance()->plugin_dir_path . 'magic-links/subscription-management/subscription-management.css' ) );
         wp_enqueue_script( 'dt_subscription_js', DT_Prayer_Campaigns::instance()->plugin_dir_url . 'magic-links/subscription-management/subscription-management.js', [ 'jquery', 'dt_campaign_core' ], filemtime( DT_Prayer_Campaigns::instance()->plugin_dir_path . 'magic-links/subscription-management/subscription-management.js' ), true );
 
-        $lang = $post['lang'] ?: 'en_US';
+        $lang = ( $post['lang'] ?? '' ) ?: 'en_US';
 
         wp_localize_script(
             'dt_subscription_js', 'subscription_page_data', [
@@ -144,14 +144,17 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
         if ( is_wp_error( $post ) ) {
             return $post;
         }
+        if ( empty( $post['campaigns'][0]['ID'] ) ) {
+            return '';
+        }
         $campaign_id = $post['campaigns'][0]['ID'];
-        $locale = $post['lang'] ?: 'en_US';
+        $locale = ( $post['lang'] ?? '' ) ?: 'en_US';
 
         //get summary from campaign strings
         $calendar_title = $post['campaigns'][0]['post_title'];
         $campaign = DT_Posts::get_post( 'campaigns', $campaign_id, true, false );
         $campaign_url = DT_Campaign_Landing_Settings::get_landing_page_url( $campaign_id );
-        $calendar_timezone = $post['timezone'];
+        $calendar_timezone = !empty( $post['timezone'] ) ? $post['timezone'] : 'America/Chicago';
         $calendar_dtstamp = gmdate( 'Ymd' ).'T'. gmdate( 'His' ) . 'Z';
 
         $calendar_description = '';
@@ -254,7 +257,7 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
         if ( is_wp_error( $post ) || empty( $post['campaigns'] ) ){
             return false;
         }
-        dt_campaign_set_translation( $post['lang'] );
+        dt_campaign_set_translation( $post['lang'] ?? '' );
         if ( !isset( $post['campaigns'][0]['ID'] ) ){
             return false;
         }
@@ -273,7 +276,7 @@ class DT_Prayer_Subscription_Management_Magic_Link extends DT_Magic_Url_Base {
 
 
         $campaign = DT_Posts::get_post( 'campaigns', $campaign_id, true, false );
-        $title = DT_Porch_Settings::get_field_translation( 'name', $post['lang'] ?? null, $campaign_id );
+        $title = DT_Porch_Settings::get_field_translation( 'name', $post['lang'] ?? '', $campaign_id );
         if ( is_wp_error( $campaign ) ) {
             return $campaign;
         }

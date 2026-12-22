@@ -52,7 +52,7 @@ class DT_Campaign_Prayer_Fuel_Menu {
 
         // For ongoing campaigns (no end date), redirect to current page if no paged parameter
         if ( !isset( $campaign['end_date']['timestamp'] ) && !isset( $_GET['paged'] ) ) {
-            $start_date = $campaign['start_date']['timestamp'];
+            $start_date = $campaign['start_date']['timestamp'] ?? 0;
             $days_since_start_date = ( strtotime( 'now' ) - $start_date ) / ( 60 * 60 * 24 );
             $page = max( 1, round( $days_since_start_date / 50 ) );
 

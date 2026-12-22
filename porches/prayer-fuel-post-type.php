@@ -237,7 +237,7 @@ class DT_Campaign_Prayer_Fuel_Post_Type
 
         if ( $post_type === 'campaigns' ) {
             if ( array_key_exists( 'start_date', $initial_fields ) ) {
-                if ( $post['start_date']['timestamp'] !== $existing_post['start_date']['timestamp'] ) {
+                if ( isset( $post['start_date']['timestamp'], $existing_post['start_date']['timestamp'] ) && $post['start_date']['timestamp'] !== $existing_post['start_date']['timestamp'] ) {
                     global $wpdb;
 
                     $old_start_date = $existing_post['start_date']['formatted'];

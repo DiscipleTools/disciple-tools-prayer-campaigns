@@ -16,7 +16,7 @@ class DT_Campaign_Fuel {
      */
     public static function what_day_in_campaign( string $date, $campaign_id = null, $frequency = null ) {
         $campaign = DT_Campaign_Landing_Settings::get_campaign( $campaign_id );
-        $campaign_start_date = $campaign['start_date']['formatted'];
+        $campaign_start_date = $campaign['start_date']['formatted'] ?? 'today';
 
         if ( $frequency === null ){
             $frequency = 'daily';

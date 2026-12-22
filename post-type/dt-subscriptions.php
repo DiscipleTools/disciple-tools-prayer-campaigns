@@ -481,12 +481,12 @@ class Recurring_Signups {
             'first' => (int) $report['time_begin'],
             'last' => (int) $report['time_end'],
             'duration' => (int) ( $report['payload']['duration'] ?? 15 ),
-            'time' => (int) $report['payload']['time'] ?? 0,
+            'time' => (int) ( $report['payload']['time'] ?? 0 ),
             'week_day' => isset( $report['payload']['week_day'] ) ? ( (int) $report['payload']['week_day'] ) : null,
         ];
         if ( empty( $rc['label'] ) || $report['label'] === 'changed' ){
             $subscriber = DT_Posts::get_post( 'subscriptions', $report['post_id'], true, false );
-            $rc['label'] = DT_Subscriptions::get_recurring_signup_label( $rc, $subscriber['timezone'], $subscriber['lang'] );
+            $rc['label'] = DT_Subscriptions::get_recurring_signup_label( $rc, !empty( $subscriber['timezone'] ) ? $subscriber['timezone'] : 'America/Chicago', $subscriber['lang'] ?? 'en_US' );
         }
 
         return $rc;

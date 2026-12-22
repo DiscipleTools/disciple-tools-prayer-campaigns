@@ -58,8 +58,9 @@ function export_fuel( $language = null, $linked_campaign = null, $campaign_name 
      * @return string
      */
     function wxr_cdata( $str ) {
-        if ( ! seems_utf8( $str ) ) {
-            $str = utf8_encode( $str );
+        $str = (string) $str;
+        if ( ! mb_check_encoding( $str, 'UTF-8' ) ) {
+            $str = mb_convert_encoding( $str, 'UTF-8', 'ISO-8859-1' );
         }
         // $str = ent2ncr(esc_html($str));
         $str = '<![CDATA[' . str_replace( ']]>', ']]]]><![CDATA[>', $str ) . ']]>';

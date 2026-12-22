@@ -130,7 +130,7 @@ $this->items = $sorted_posts;
                                 <?php if ( $day_post['ID'] ) { ?>
                                     <h4 class="edit-post-titles">
                                         <?php echo esc_html( $day_post['post_title'] ) ?> -
-                                        <?php echo esc_html( $languages[$lang]['flag'] ) ?>
+                                        <?php echo esc_html( $languages[$lang]['flag'] ?? '' ) ?>
 
                                         <a href="<?php echo esc_url( $url ) ?>" class="btn btn-common btn-rm"><?php esc_html_e( 'Edit', 'disciple-tools-prayer-campaigns' ); ?></a>
                                     </h4>
