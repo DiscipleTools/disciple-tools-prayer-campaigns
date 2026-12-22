@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: P4M Prayer Campaigns\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "prayer-campaigns\n"
-"POT-Creation-Date: 2026-11-25T14:21:32+00:00\n"
+"POT-Creation-Date: 2026-12-22T12:31:18+00:00\n"
 "PO-Revision-Date: 2026-01-21 13:31+0000\n"
 "Last-Translator: Corsacca <translator@disciple.tools>\n"
 "Language-Team: Indonesian <https://translate.disciple.tools/projects/"
@@ -29,93 +29,112 @@ msgid "Activate Account"
 msgstr "Aktifkan Akun"
 
 #: campaign-functions/send-email-utility.php:94
+#: campaign-functions/send-email-utility.php:130
 msgid "Or click this link:"
 msgstr "atau pilih tautan ini:"
 
 #: campaign-functions/send-email-utility.php:99
+#: campaign-functions/send-email-utility.php:134
 msgid "If you did not request this email, please ignore it."
 msgstr "Jika Anda tidak meminta email ini, harap abaikan saja."
 
-#: campaign-functions/send-email-utility.php:182
-#: campaign-functions/send-email-utility.php:278
+#: campaign-functions/send-email-utility.php:122
+#, fuzzy
+#| msgid "Verify your email address"
+msgid "Confirm your new email address"
+msgstr "Verifikasi alamat email Anda"
+
+#: campaign-functions/send-email-utility.php:124
+msgid ""
+"Confirm that you want to use this email address for your prayer commitments."
+msgstr ""
+
+#: campaign-functions/send-email-utility.php:126
+#, fuzzy
+#| msgid "Verify your email address"
+msgid "Confirm Email Address"
+msgstr "Verifikasi alamat email Anda"
+
+#: campaign-functions/send-email-utility.php:217
+#: campaign-functions/send-email-utility.php:319
 #, php-format
 msgctxt "August 18, 2021 from 03:15 am to 03:30 am for Tokyo, Japan"
 msgid "%1$s from %2$s to %3$s"
 msgstr "%1$s dari %2$s hingga %3$s"
 
-#: campaign-functions/send-email-utility.php:189
+#: campaign-functions/send-email-utility.php:224
 msgid "see more on your account"
 msgstr "lihat selengkapnya di akun Anda"
 
-#: campaign-functions/send-email-utility.php:201
+#: campaign-functions/send-email-utility.php:236
 msgid "Registered to pray with us!"
 msgstr "Terdaftar untuk berdoa bersama kami!"
 
-#: campaign-functions/send-email-utility.php:222
-#: campaign-functions/send-email-utility.php:310
-#: campaign-functions/send-email-utility.php:414
+#: campaign-functions/send-email-utility.php:257
+#: campaign-functions/send-email-utility.php:351
+#: campaign-functions/send-email-utility.php:460
 #, php-format
 msgid "Hello %s,"
 msgstr "Halo %s,"
 
-#: campaign-functions/send-email-utility.php:226
-#: campaign-functions/send-email-utility.php:322
+#: campaign-functions/send-email-utility.php:261
+#: campaign-functions/send-email-utility.php:363
 msgid "Access your account to see your commitments and make changes:"
 msgstr "Akses akun Anda untuk melihat komitmen Anda dan melakukan perubahan:"
 
-#: campaign-functions/send-email-utility.php:227
-#: campaign-functions/send-email-utility.php:323
-#: campaign-functions/send-email-utility.php:422
+#: campaign-functions/send-email-utility.php:262
+#: campaign-functions/send-email-utility.php:364
+#: campaign-functions/send-email-utility.php:468
 #: parts/components-enqueue.php:95
 msgid "Access Account"
 msgstr "Akses Akun"
 
-#: campaign-functions/send-email-utility.php:230
+#: campaign-functions/send-email-utility.php:265
 msgid "You signed up to pray:"
 msgstr "Anda mendaftar untuk berdoa:"
 
-#: campaign-functions/send-email-utility.php:235
+#: campaign-functions/send-email-utility.php:270
 msgid "These are your next prayer commitments:"
 msgstr "Ini adalah komitmen doa Anda berikutnya:"
 
-#: campaign-functions/send-email-utility.php:238
-#: campaign-functions/send-email-utility.php:314
+#: campaign-functions/send-email-utility.php:273
+#: campaign-functions/send-email-utility.php:355
 #, php-format
 msgid "Times are shown according to: %s time"
 msgstr "Waktu ditampilkan menurut: %s waktu"
 
-#: campaign-functions/send-email-utility.php:242
-#: magic-links/subscription-management/subscription-management.php:371
+#: campaign-functions/send-email-utility.php:277
+#: magic-links/subscription-management/subscription-management.php:379
 msgid "Download Calendar"
 msgstr "Unduh Kalender"
 
-#: campaign-functions/send-email-utility.php:266
+#: campaign-functions/send-email-utility.php:307
 #, php-format
 msgctxt "Click here to see the prayer prompts for today: link-html-code-here"
 msgid "Click here to see the prayer prompts for today: %s"
 msgstr "Klik di sini untuk melihat petunjuk doa hari ini: %s"
 
-#: campaign-functions/send-email-utility.php:284
+#: campaign-functions/send-email-utility.php:325
 #, php-format
 msgctxt "for Paris, France"
 msgid "for %s"
 msgstr "untuk %s"
 
-#: campaign-functions/send-email-utility.php:294
+#: campaign-functions/send-email-utility.php:335
 msgid "Prayer Time reminder!"
 msgstr "Pengingat waktu berdoa!"
 
-#: campaign-functions/send-email-utility.php:311
-#: campaign-functions/send-email-utility.php:416
-#: parts/components-enqueue.php:106
+#: campaign-functions/send-email-utility.php:352
+#: campaign-functions/send-email-utility.php:462
+#: parts/components-enqueue.php:107
 msgid "Thank you for praying with us."
 msgstr "Terima kasih telah berdoa bersama kami."
 
-#: campaign-functions/send-email-utility.php:312
+#: campaign-functions/send-email-utility.php:353
 msgid "Here are your upcoming prayer times:"
 msgstr "Berikut adalah waktu doa Anda yang akan datang:"
 
-#: campaign-functions/send-email-utility.php:317
+#: campaign-functions/send-email-utility.php:358
 #: magic-links/campaign-magic-link.php:112
 #: magic-links/campaign-magic-link.php:114
 #: magic-links/prayer-fuel/magic-prayer-fuel.php:33
@@ -127,19 +146,19 @@ msgstr "Berikut adalah waktu doa Anda yang akan datang:"
 msgid "Prayer Fuel"
 msgstr "Bahan Bakar Doa"
 
-#: campaign-functions/send-email-utility.php:412
+#: campaign-functions/send-email-utility.php:458
 msgid "[ACTION NEEDED] Continue Praying?"
 msgstr "[TINDAKAN DIPERLUKAN] Lanjut Berdoa?"
 
-#: campaign-functions/send-email-utility.php:416
+#: campaign-functions/send-email-utility.php:462
 msgid "Some of your prayer times will be ending soon."
 msgstr "Beberapa waktu doa Anda akan segera berakhir."
 
-#: campaign-functions/send-email-utility.php:417
+#: campaign-functions/send-email-utility.php:463
 msgid "The prayer times are:"
 msgstr "Waktu doa adalah:"
 
-#: campaign-functions/send-email-utility.php:421
+#: campaign-functions/send-email-utility.php:467
 msgid ""
 "To continue praying, and to keep receiving the notifications, please access "
 "your account and click \"extend\" next to your commitment(s). You can also "
@@ -149,7 +168,7 @@ msgstr ""
 "\"perpanjang\" di samping komitmen Anda. Anda juga dapat mendaftar untuk "
 "waktu lain jika diinginkan."
 
-#: campaign-functions/send-email-utility.php:423
+#: campaign-functions/send-email-utility.php:469
 msgid ""
 "You do not have to do anything if you do not want to continue praying when "
 "your prayer times end."
@@ -157,32 +176,32 @@ msgstr ""
 "Anda tidak perlu melakukan apa pun jika tidak ingin terus berdoa saat waktu "
 "doa Anda berakhir."
 
-#: campaign-functions/send-email-utility.php:425 parts/components.php:52
+#: campaign-functions/send-email-utility.php:471 parts/components.php:52
 #: porches/generic/site/contact-us.php:118 porches/generic/site/stats.php:244
 msgid "Thank you"
 msgstr "Terima kasih"
 
-#: campaign-functions/send-email-utility.php:465
+#: campaign-functions/send-email-utility.php:511
 #: porches/generic/site/stats.php:85
 msgid "Thank you for praying with us!"
 msgstr "Terima kasih telah berdoa bersama kami!"
 
-#: campaign-functions/send-email-utility.php:485
+#: campaign-functions/send-email-utility.php:531
 #, php-format
 msgid "Dear %s,"
 msgstr "Yang Terkasih %s,"
 
-#: campaign-functions/send-email-utility.php:491
+#: campaign-functions/send-email-utility.php:537
 #: porches/generic/dt-generic-porch-strings.php:38
 msgid "Strategic prayer for a Disciple Making Movement"
 msgstr "Doa Strategis untuk Gerakan Pemuridan"
 
-#: campaign-functions/send-email-utility.php:493
+#: campaign-functions/send-email-utility.php:539
 #, php-format
 msgid "Thank you for joining %1$s in %2$s."
 msgstr "Terima kasih telah bergabung dengan kami %1$s di %2$s."
 
-#: campaign-functions/send-email-utility.php:505
+#: campaign-functions/send-email-utility.php:551
 msgid ""
 "We will only know in eternity the full impact of the thousands of hours of "
 "prayer for the Muslim world during Ramadan. However, we know from God's Word "
@@ -192,7 +211,7 @@ msgstr ""
 "shalat bagi dunia Muslim selama Ramadhan. Namun, kita tahu dari Firman Tuhan "
 "bahwa doa itu penuh kuasa dan efektif (Yakobus 5:16)."
 
-#: campaign-functions/send-email-utility.php:508
+#: campaign-functions/send-email-utility.php:554
 msgid ""
 "Click the button below for a glimpse at what you contributed to this "
 "Ramadan. We would also love to hear impressions or words you received from "
@@ -202,7 +221,7 @@ msgstr ""
 "ini. Kami juga ingin mendengar kesan atau perkataan yang Anda terima dari "
 "Tuhan saat Anda berdoa."
 
-#: campaign-functions/send-email-utility.php:510
+#: campaign-functions/send-email-utility.php:556
 msgid ""
 "Lastly, the Ramadan 24/7 Prayer Stats page also has a signup section at the "
 "bottom. Make sure you are signed up to receive news about future prayer "
@@ -212,7 +231,7 @@ msgstr ""
 "pendaftaran di bagian bawah. Pastikan Anda mendaftar untuk menerima berita "
 "tentang peluang doa di masa depan dari Prayer.Tools, pembuat alat doa ini."
 
-#: campaign-functions/send-email-utility.php:514
+#: campaign-functions/send-email-utility.php:560
 msgid ""
 "We will only know in eternity the full impact of our prayer. However, we "
 "know from God's Word that prayer is powerful and effective (James 5:16)."
@@ -221,7 +240,7 @@ msgstr ""
 "Namun, kita tahu dari Firman Tuhan bahwa doa itu penuh kuasa dan efektif "
 "(Yakobus 5:16)."
 
-#: campaign-functions/send-email-utility.php:517
+#: campaign-functions/send-email-utility.php:563
 msgid ""
 "Click the button below for a glimpse at what you contributed to. We would "
 "also love to hear impressions or words you received from God as you prayed."
@@ -229,7 +248,7 @@ msgstr ""
 "Klik tombol di bawah untuk melihat sekilas kontribusi Anda. Kami juga ingin "
 "mendengar kesan atau perkataan yang Anda terima dari Tuhan saat Anda berdoa."
 
-#: campaign-functions/send-email-utility.php:519
+#: campaign-functions/send-email-utility.php:565
 msgid ""
 "Finally, the folks at Prayer.Tools built this prayer tool. You can make sure "
 "you're signed up to receive news about future prayer opportunities on the "
@@ -238,11 +257,11 @@ msgstr ""
 "Terakhir, tim Prayer.Tools membuat alat doa ini. Anda dapat mendaftar untuk "
 "menerima berita tentang peluang doa di masa depan di halaman Statistik."
 
-#: campaign-functions/send-email-utility.php:524
+#: campaign-functions/send-email-utility.php:570
 msgid "See Prayer Stats"
 msgstr "Lihat Statistik Doa"
 
-#: campaign-functions/send-email-utility.php:534
+#: campaign-functions/send-email-utility.php:580
 msgid "In Christ with you,"
 msgstr "Dalam Kristus bersamamu,"
 
@@ -284,8 +303,8 @@ msgstr "hari"
 msgid "days"
 msgstr "hari-hari"
 
-#: campaign-functions/utils.php:381
-#: porches/generic/site/edit-post-list-body.php:136
+#: campaign-functions/utils.php:396
+#: porches/generic/site/edit-post-list-body.php:135
 msgid "Edit"
 msgstr "Edit"
 
@@ -333,71 +352,77 @@ msgstr "Kirimkan email kalender yang diperbarui"
 msgid "Join me in praying!"
 msgstr "Bergabunglah berdoa bersama saya!"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:277
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:280
 #: porches/generic/site/archive-body.php:35
 #: porches/generic/site/post-list-body.php:170
 #, php-format
 msgid "Content will start in %s days"
 msgstr "Konten akan dimulai dalam %s hari"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:289
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:292
 #: porches/generic/site/archive-body.php:47
 msgid "This campaign is finished. See Fuel below"
 msgstr "Kampanye ini telah selesai. Lihat Bahan di bawah"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:311
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:314
 #: porches/generic/site/archive-body.php:69
 #: porches/generic/site/landing-body.php:48
 msgid "Prayer Timer"
 msgstr "Timer Doa"
 
 #: magic-links/subscription-management/subscription-management.php:30
-#: magic-links/subscription-management/subscription-management.php:360
+#: magic-links/subscription-management/subscription-management.php:368
 #: parts/components-enqueue.php:54
 msgid "My Prayer Commitments"
 msgstr "Komitmen Doa Saya"
 
-#: magic-links/subscription-management/subscription-management.php:334
+#: magic-links/subscription-management/subscription-management.php:337
 #: porches/generic/site/stats.php:145
 msgid "Prayer Commitments"
 msgstr "Komitmen Doa"
 
-#: magic-links/subscription-management/subscription-management.php:335
+#: magic-links/subscription-management/subscription-management.php:338
 msgid "Account"
 msgstr "Akun"
 
-#: magic-links/subscription-management/subscription-management.php:341
+#: magic-links/subscription-management/subscription-management.php:344
 msgid "Account activated!"
 msgstr "Akun diaktifkan!"
 
-#: magic-links/subscription-management/subscription-management.php:342
+#: magic-links/subscription-management/subscription-management.php:345
 msgid "Here you can manage your prayer commitments and account settings."
 msgstr "Di sini Anda dapat mengatur komitmen doa dan pengaturan akun Anda."
 
-#: magic-links/subscription-management/subscription-management.php:349
+#: magic-links/subscription-management/subscription-management.php:350
+#, fuzzy
+#| msgid "Your account has been deleted!"
+msgid "Your email address has been updated."
+msgstr "Akun anda telah dihapus!"
+
+#: magic-links/subscription-management/subscription-management.php:357
 msgid "Links"
 msgstr "Tautan"
 
-#: magic-links/subscription-management/subscription-management.php:350
+#: magic-links/subscription-management/subscription-management.php:358
 #: porches/generic/site/top-nav-fuel.php:28
 #: porches/generic/site/top-section.php:28
 msgid "Home"
 msgstr "Home"
 
-#: magic-links/subscription-management/subscription-management.php:352
+#: magic-links/subscription-management/subscription-management.php:360
 #: porches/generic/site/stats.php:20 porches/generic/site/stats.php:110
 msgid "Stats"
 msgstr "Statistik"
 
-#: magic-links/subscription-management/subscription-management.php:368
+#: magic-links/subscription-management/subscription-management.php:376
 msgid "My Calendar"
 msgstr "Kalender Saya"
 
-#: magic-links/subscription-management/subscription-management.php:381
+#: magic-links/subscription-management/subscription-management.php:389
 msgid "Sign up for more prayer"
 msgstr "Mendaftar untuk doa lebih banyak"
 
-#: magic-links/subscription-management/subscription-management.php:402
+#: magic-links/subscription-management/subscription-management.php:410
 msgid "This subscription has ended or is not configured correctly."
 msgstr "Langganan ini telah berakhir atau tidak dikonfigurasi dengan benar."
 
@@ -485,7 +510,7 @@ msgstr "Pilih waktu"
 msgid "Select a Time for %s"
 msgstr "Pilih waktu untuk %s"
 
-#: parts/components-enqueue.php:64 parts/components-enqueue.php:144
+#: parts/components-enqueue.php:64 parts/components-enqueue.php:145
 msgid "Close"
 msgstr "Tutup"
 
@@ -667,6 +692,12 @@ msgid "Delete this account and all the scheduled prayer times"
 msgstr "Hapus profil ini dan semua jadwal waktu doa"
 
 #: parts/components-enqueue.php:104
+#, fuzzy
+#| msgid "Please check your email address now for your access link."
+msgid "Check your new email address to confirm the change."
+msgstr "Silakan periksa alamat email Anda sekarang untuk tautan akses Anda."
+
+#: parts/components-enqueue.php:105
 msgid ""
 "So sorry. Something went wrong. Please, contact us to help you through it, "
 "or just try again."
@@ -674,133 +705,133 @@ msgstr ""
 "Sangat menyesal. Ada yang salah. Silakan hubungi kami untuk membantu Anda "
 "mengatasinya, atau coba lagi."
 
-#: parts/components-enqueue.php:105
+#: parts/components-enqueue.php:106
 msgid "Your account has been deleted!"
 msgstr "Akun anda telah dihapus!"
 
-#: parts/components-enqueue.php:107
+#: parts/components-enqueue.php:108
 msgid "Language"
 msgstr "Bahasa"
 
-#: parts/components-enqueue.php:108
+#: parts/components-enqueue.php:109
 msgid "Delete"
 msgstr "Menghapus"
 
-#: parts/components-enqueue.php:109
+#: parts/components-enqueue.php:110
 #: porches/generic/dt-generic-porch-strings.php:206
 msgid "See Prayer Fuel"
 msgstr "Lihat bahan doa"
 
-#: parts/components-enqueue.php:110
+#: parts/components-enqueue.php:111
 msgid "change time"
 msgstr "Ubah waktu"
 
-#: parts/components-enqueue.php:111
+#: parts/components-enqueue.php:112
 msgid "Stop Praying"
 msgstr "Berhenti Berdoa"
 
-#: parts/components-enqueue.php:112
+#: parts/components-enqueue.php:113
 msgid "See prayer times"
 msgstr "Lihat waktu doa"
 
-#: parts/components-enqueue.php:113
+#: parts/components-enqueue.php:114
 msgid "Your future prayer times will be canceled."
 msgstr "Waktu doa Anda di masa depan akan dibatalkan."
 
-#: parts/components-enqueue.php:114
+#: parts/components-enqueue.php:115
 msgid "extend"
 msgstr "Perpanjang"
 
-#: parts/components-enqueue.php:115
+#: parts/components-enqueue.php:116
 msgid "Extend Prayer Times"
 msgstr "Perpanjang Waktu doa"
 
-#: parts/components-enqueue.php:116
+#: parts/components-enqueue.php:117
 msgid "Really delete this prayer time?"
 msgstr "Benar hapus waktu doa ini?"
 
-#: parts/components-enqueue.php:117
+#: parts/components-enqueue.php:118
 msgid "Delete Prayer Time"
 msgstr "Hapus Waktu Doa"
 
-#: parts/components-enqueue.php:118
+#: parts/components-enqueue.php:119
 msgid "Mondays"
 msgstr "Senin"
 
-#: parts/components-enqueue.php:119
+#: parts/components-enqueue.php:120
 msgid "Tuesdays"
 msgstr "Selasa"
 
-#: parts/components-enqueue.php:120
+#: parts/components-enqueue.php:121
 msgid "Wednesdays"
 msgstr "Rabu"
 
-#: parts/components-enqueue.php:121
+#: parts/components-enqueue.php:122
 msgid "Thursdays"
 msgstr "Kamis"
 
-#: parts/components-enqueue.php:122
+#: parts/components-enqueue.php:123
 msgid "Fridays"
 msgstr "Jumat"
 
-#: parts/components-enqueue.php:123
+#: parts/components-enqueue.php:124
 msgid "Saturdays"
 msgstr "Sabtu"
 
-#: parts/components-enqueue.php:124
+#: parts/components-enqueue.php:125
 msgid "Sundays"
 msgstr "Minggu"
 
-#: parts/components-enqueue.php:125
+#: parts/components-enqueue.php:126
 msgid "Hours"
 msgstr "Jam"
 
-#: parts/components-enqueue.php:126
+#: parts/components-enqueue.php:127
 msgid "Hour"
 msgstr "Jam"
 
-#: parts/components-enqueue.php:127
+#: parts/components-enqueue.php:128
 msgid "Minutes"
 msgstr "Menit"
 
-#: parts/components-enqueue.php:128
+#: parts/components-enqueue.php:129
 msgid "Change Prayer Time"
 msgstr "Ubah Waktu Doa"
 
-#: parts/components-enqueue.php:129
+#: parts/components-enqueue.php:130
 #, php-format
 msgid "Your current prayer time is %s"
 msgstr "Waktu doa Anda saat ini %s"
 
-#: parts/components-enqueue.php:130
+#: parts/components-enqueue.php:131
 msgid "Select a new time:"
 msgstr "Pilih waktu yang baru"
 
-#: parts/components-enqueue.php:131
+#: parts/components-enqueue.php:132
 msgid "Select a time"
 msgstr "Pilih waktu"
 
-#: parts/components-enqueue.php:132
+#: parts/components-enqueue.php:133
 msgid "Renew Prayer Times"
 msgstr "Perbaharui Waktu doa"
 
-#: parts/components-enqueue.php:133
+#: parts/components-enqueue.php:134
 msgid "renew"
 msgstr "Perbaharui"
 
-#: parts/components-enqueue.php:134
+#: parts/components-enqueue.php:135
 #, php-format
 msgctxt "Extend prayer times until Feb 22"
 msgid "Until %s"
 msgstr "Hingga %s"
 
-#: parts/components-enqueue.php:135
+#: parts/components-enqueue.php:136
 #, php-format
 msgctxt "Extend prayer times for 12 months"
 msgid "For %s months"
 msgstr "Selama %s bulan"
 
-#: parts/components-enqueue.php:136
+#: parts/components-enqueue.php:137
 msgid ""
 "Receive news from Prayer.Tools about upcoming prayer campaigns and "
 "occasional communication from GospelAmbition.org"
@@ -808,7 +839,7 @@ msgstr ""
 "Terima berita dari Prayer.Tools tentang kampanye doa mendatang dan "
 "komunikasi sesekali dari GospelAmbition.org"
 
-#: parts/components-enqueue.php:137
+#: parts/components-enqueue.php:138
 msgid ""
 "Receive emails about praying during Ramadan and helpful information about "
 "this campaign"
@@ -816,61 +847,61 @@ msgstr ""
 "Terima email tentang berdoa selama Ramadhan dan informasi berguna tentang "
 "kampanye ini"
 
-#: parts/components-enqueue.php:140
+#: parts/components-enqueue.php:141
 msgid "Text Translations"
 msgstr "Terjemahan Teks"
 
-#: parts/components-enqueue.php:141
+#: parts/components-enqueue.php:142
 msgid "Original String"
 msgstr "Teks Asli"
 
-#: parts/components-enqueue.php:142
+#: parts/components-enqueue.php:143
 msgid "Custom Value For All Languages"
 msgstr "Nilai Khusus Untuk Semua Bahasa"
 
-#: parts/components-enqueue.php:143
+#: parts/components-enqueue.php:144
 msgid "Translation For Currently Selected Language"
 msgstr "Terjemahan Untuk Bahasa yang Dipilih Saat Ini"
 
-#: parts/components-enqueue.php:145
+#: parts/components-enqueue.php:146
 msgid "Update"
 msgstr "Perbarui"
 
-#: parts/components-enqueue.php:148
+#: parts/components-enqueue.php:149
 msgid "Almost there! Finish signing up by activating your account."
 msgstr "Hampir sampai! Selesaikan pendaftaran dengan mengaktifkan akun Anda."
 
-#: parts/components-enqueue.php:149
+#: parts/components-enqueue.php:150
 #, php-format
 msgid "Click the \"Activate Account\" button in the email sent to: %s"
 msgstr "Klik tombol \"Aktifkan Akun\" di email yang dikirim ke: %s"
 
-#: parts/components-enqueue.php:150
+#: parts/components-enqueue.php:151
 msgid "It will look like this:"
 msgstr "Ini akan terlihat seperti ini:"
 
-#: parts/components-enqueue.php:151
+#: parts/components-enqueue.php:152
 msgid "Pending - Verification Needed"
 msgstr "Tertunda - Diperlukan Verifikasi"
 
-#: parts/components-enqueue.php:152
+#: parts/components-enqueue.php:153
 msgid "Back to sign-up"
 msgstr "Kembali ke pendaftaran"
 
-#: parts/components-enqueue.php:153
+#: parts/components-enqueue.php:154
 msgid "So sorry. Something went wrong. You can:"
 msgstr "Maaf. Terjadi kesalahan. Anda dapat:"
 
-#: parts/components-enqueue.php:154
+#: parts/components-enqueue.php:155
 msgid "Try Again"
 msgstr "Coba Lagi"
 
-#: parts/components-enqueue.php:155 porches/generic/site/contact-us.php:20
+#: parts/components-enqueue.php:156 porches/generic/site/contact-us.php:20
 #: porches/generic/site/contact-us.php:72
 msgid "Contact Us"
 msgstr "Hubungi kami"
 
-#: parts/components-enqueue.php:156
+#: parts/components-enqueue.php:157
 msgid ""
 "Please check your email to activate your account before adding more prayer "
 "times."
@@ -878,21 +909,21 @@ msgstr ""
 "Silakan periksa email Anda untuk mengaktifkan akun sebelum menambahkan waktu "
 "doa lainnya."
 
-#: parts/components-enqueue.php:157
+#: parts/components-enqueue.php:158
 msgid "Time not covered"
 msgstr "Waktu belum terisi"
 
-#: parts/components-enqueue.php:158
+#: parts/components-enqueue.php:159
 msgid "# of people covering this time"
 msgstr "Jumlah orang yang mengisi waktu ini"
 
-#: parts/components-enqueue.php:159
+#: parts/components-enqueue.php:160
 #, php-format
 msgctxt "Hi, let's pray together for Ramadan 2031!"
 msgid "Hi, let's pray together for %s!"
 msgstr "Hai, mari berdoa bersama untuk %s!"
 
-#: parts/components-enqueue.php:160
+#: parts/components-enqueue.php:161
 msgid ""
 "I'm joining this prayer campaign and would love for you to join me! Please "
 "invite a couple of friends to pray with us too."
@@ -1023,7 +1054,7 @@ msgstr "Coba gunakan beberapa tautan di menu untuk kembali ke menu semula."
 msgid "Message"
 msgstr "Pesan"
 
-#: porches/generic/site/edit-post-list-body.php:114
+#: porches/generic/site/edit-post-list-body.php:113
 #, php-format
 msgid "Day %s"
 msgstr "Hari %s"
@@ -1091,73 +1122,73 @@ msgstr ""
 "Bagikan dengan kami tentang waktu doa Anda (Misalnya kesaksian, wawasan, "
 "berkah, dll.)"
 
-#: porches/generic/site/stats.php:306
+#: porches/generic/site/stats.php:313
 msgid "Global Ramadan Stats"
 msgstr "Statistik Ramadhan Global"
 
-#: porches/generic/site/stats.php:313
+#: porches/generic/site/stats.php:320
 msgid "Total Prayer Campaigns"
 msgstr "Total Kampanye Doa"
 
-#: porches/generic/site/stats.php:321
+#: porches/generic/site/stats.php:328
 msgid "Countries Prayed For"
 msgstr "Negara-Negara yang Didoakan"
 
-#: porches/generic/site/stats.php:329
+#: porches/generic/site/stats.php:336
 msgid "Intercessors"
 msgstr "Perantara"
 
-#: porches/generic/site/stats.php:337
+#: porches/generic/site/stats.php:344
 msgid "Time Prayed"
 msgstr "Waktu Doa"
 
-#: porches/generic/site/stats.php:345
+#: porches/generic/site/stats.php:352
 msgid "15 Minute Time Slots Filled"
 msgstr "Slot Waktu 15 Menit Terisi"
 
-#: porches/generic/site/stats.php:353
+#: porches/generic/site/stats.php:360
 msgid "Loved This?"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid "You were part of"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid "more than 512,000 intercessors"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid ""
 "who committed to praying for Muslims throughout the Islamic world this "
 "Ramadan!"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "Share"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "this video"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "to invite friends to pray along!"
 msgstr ""
 
-#: porches/generic/site/stats.php:364
+#: porches/generic/site/stats.php:371
 msgid "If this blessed you, consider"
 msgstr ""
 
-#: porches/generic/site/stats.php:364
+#: porches/generic/site/stats.php:371
 msgid "paying it forward"
 msgstr ""
 
-#: porches/generic/site/stats.php:380
+#: porches/generic/site/stats.php:387
 msgid "More Prayer Opportunities"
 msgstr "Lebih Banyak Kesempatan Berdoa"
 
-#: porches/generic/site/stats.php:384
+#: porches/generic/site/stats.php:391
 msgid ""
 "Sign up to hear about other prayer efforts and opportunities with "
 "Prayer.Tools and receive occasional communication from GospelAmbition.org."
