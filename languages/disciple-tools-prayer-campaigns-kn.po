@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Disciple.Tools - Prayer Campaigns 4.9.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "prayer-campaigns\n"
-"POT-Creation-Date: 2026-11-25T14:21:32+00:00\n"
+"POT-Creation-Date: 2026-12-22T12:31:18+00:00\n"
 "PO-Revision-Date: 2026-01-21 13:31+0000\n"
 "Last-Translator: Heidi Hart <translator@disciple.tools>\n"
 "Language-Team: Kannada <https://translate.disciple.tools/projects/"
@@ -32,94 +32,113 @@ msgid "Activate Account"
 msgstr "ಖಾತೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
 
 #: campaign-functions/send-email-utility.php:94
+#: campaign-functions/send-email-utility.php:130
 msgid "Or click this link:"
 msgstr "ಅಥವಾ ಈ ಲಿಂಕ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ:"
 
 #: campaign-functions/send-email-utility.php:99
+#: campaign-functions/send-email-utility.php:134
 msgid "If you did not request this email, please ignore it."
 msgstr "ನೀವು ಈ ಇಮೇಲ್ ಅನ್ನು ವಿನಂತಿಸದಿದ್ದರೆ, ದಯವಿಟ್ಟು ಅದನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ."
 
-#: campaign-functions/send-email-utility.php:182
-#: campaign-functions/send-email-utility.php:278
+#: campaign-functions/send-email-utility.php:122
+#, fuzzy
+#| msgid "Verify your email address"
+msgid "Confirm your new email address"
+msgstr "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+#: campaign-functions/send-email-utility.php:124
+msgid ""
+"Confirm that you want to use this email address for your prayer commitments."
+msgstr ""
+
+#: campaign-functions/send-email-utility.php:126
+#, fuzzy
+#| msgid "Verify your email address"
+msgid "Confirm Email Address"
+msgstr "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+#: campaign-functions/send-email-utility.php:217
+#: campaign-functions/send-email-utility.php:319
 #, php-format
 msgctxt "August 18, 2021 from 03:15 am to 03:30 am for Tokyo, Japan"
 msgid "%1$s from %2$s to %3$s"
 msgstr "%1$s %2$s ರಿಂದ %3$s ವರೆಗೆ"
 
-#: campaign-functions/send-email-utility.php:189
+#: campaign-functions/send-email-utility.php:224
 msgid "see more on your account"
 msgstr "ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಹೆಚ್ಚಿನದನ್ನು ನೋಡಿ"
 
-#: campaign-functions/send-email-utility.php:201
+#: campaign-functions/send-email-utility.php:236
 msgid "Registered to pray with us!"
 msgstr "ನಮ್ಮೊಂದಿಗೆ ಪ್ರಾರ್ಥಿಸಲು ನೋಂದಾಯಿಸಲಾಗಿದೆ!"
 
-#: campaign-functions/send-email-utility.php:222
-#: campaign-functions/send-email-utility.php:310
-#: campaign-functions/send-email-utility.php:414
+#: campaign-functions/send-email-utility.php:257
+#: campaign-functions/send-email-utility.php:351
+#: campaign-functions/send-email-utility.php:460
 #, php-format
 msgid "Hello %s,"
 msgstr "ನಮಸ್ಕಾರ %s,"
 
-#: campaign-functions/send-email-utility.php:226
-#: campaign-functions/send-email-utility.php:322
+#: campaign-functions/send-email-utility.php:261
+#: campaign-functions/send-email-utility.php:363
 msgid "Access your account to see your commitments and make changes:"
 msgstr ""
 "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯಗಳನ್ನು ನೋಡಲು ಮತ್ತು ಬದಲಾವಣೆಗಳನ್ನು ಮಾಡಲು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪ್ರವೇಶಿಸಿ:"
 
-#: campaign-functions/send-email-utility.php:227
-#: campaign-functions/send-email-utility.php:323
-#: campaign-functions/send-email-utility.php:422
+#: campaign-functions/send-email-utility.php:262
+#: campaign-functions/send-email-utility.php:364
+#: campaign-functions/send-email-utility.php:468
 #: parts/components-enqueue.php:95
 msgid "Access Account"
 msgstr "ಖಾತೆಯನ್ನು ಪ್ರವೇಶಿಸಿ"
 
-#: campaign-functions/send-email-utility.php:230
+#: campaign-functions/send-email-utility.php:265
 msgid "You signed up to pray:"
 msgstr "ನೀವು ಪ್ರಾರ್ಥಿಸಲು ಸೈನ್ ಅಪ್ ಮಾಡಿದ್ದೀರಿ:"
 
-#: campaign-functions/send-email-utility.php:235
+#: campaign-functions/send-email-utility.php:270
 msgid "These are your next prayer commitments:"
 msgstr "ಇವು ನಿಮ್ಮ ಮುಂದಿನ ಪ್ರಾರ್ಥನೆ ಸಮರ್ಪಣೆಗಳಾಗಿವೆ:"
 
-#: campaign-functions/send-email-utility.php:238
-#: campaign-functions/send-email-utility.php:314
+#: campaign-functions/send-email-utility.php:273
+#: campaign-functions/send-email-utility.php:355
 #, php-format
 msgid "Times are shown according to: %s time"
 msgstr "%s ಸಮಯಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಸಮಯಗಳನ್ನು ತೋರಿಸಲಾಗಿದೆ"
 
-#: campaign-functions/send-email-utility.php:242
-#: magic-links/subscription-management/subscription-management.php:371
+#: campaign-functions/send-email-utility.php:277
+#: magic-links/subscription-management/subscription-management.php:379
 msgid "Download Calendar"
 msgstr "ದಿನಾಂಕ ಪಟ್ಟಿಯನ್ನು ಡೌನ್ಲೋಡ್ ಮಾಡಿ"
 
-#: campaign-functions/send-email-utility.php:266
+#: campaign-functions/send-email-utility.php:307
 #, php-format
 msgctxt "Click here to see the prayer prompts for today: link-html-code-here"
 msgid "Click here to see the prayer prompts for today: %s"
 msgstr "ಇಂದಿನ ಪ್ರಾರ್ಥನೆ ಅಂಶಗಳನ್ನು ನೋಡಲು ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ: %s"
 
-#: campaign-functions/send-email-utility.php:284
+#: campaign-functions/send-email-utility.php:325
 #, php-format
 msgctxt "for Paris, France"
 msgid "for %s"
 msgstr "%s ಗೆ"
 
-#: campaign-functions/send-email-utility.php:294
+#: campaign-functions/send-email-utility.php:335
 msgid "Prayer Time reminder!"
 msgstr "ಪ್ರಾರ್ಥನೆಯ ಸಮಯದ ಜ್ಞಾಪನೆ!"
 
-#: campaign-functions/send-email-utility.php:311
-#: campaign-functions/send-email-utility.php:416
-#: parts/components-enqueue.php:106
+#: campaign-functions/send-email-utility.php:352
+#: campaign-functions/send-email-utility.php:462
+#: parts/components-enqueue.php:107
 msgid "Thank you for praying with us."
 msgstr "ನಮ್ಮೊಂದಿಗೆ ಪ್ರಾರ್ಥಿಸಿದ್ದಕ್ಕಾಗಿ ಕೃತಜ್ಞತೆಗಳು."
 
-#: campaign-functions/send-email-utility.php:312
+#: campaign-functions/send-email-utility.php:353
 msgid "Here are your upcoming prayer times:"
 msgstr "ನಿಮ್ಮ ಮುಂಬರುವ ಪ್ರಾರ್ಥನೆ ಸಮಯಗಳು ಇಲ್ಲಿ ಕೊಡಲ್ಪಟ್ಟಿವೆ:"
 
-#: campaign-functions/send-email-utility.php:317
+#: campaign-functions/send-email-utility.php:358
 #: magic-links/campaign-magic-link.php:112
 #: magic-links/campaign-magic-link.php:114
 #: magic-links/prayer-fuel/magic-prayer-fuel.php:33
@@ -131,19 +150,19 @@ msgstr "ನಿಮ್ಮ ಮುಂಬರುವ ಪ್ರಾರ್ಥನೆ ಸಮ
 msgid "Prayer Fuel"
 msgstr "ಪ್ರಾರ್ಥನೆ ಶಕ್ತಿ"
 
-#: campaign-functions/send-email-utility.php:412
+#: campaign-functions/send-email-utility.php:458
 msgid "[ACTION NEEDED] Continue Praying?"
 msgstr "[ಅಗತ್ಯವಾದ ಕ್ರಮ] ಪ್ರಾರ್ಥನೆಯನ್ನು ಮುಂದುವರಿಸುವುದೇ?"
 
-#: campaign-functions/send-email-utility.php:416
+#: campaign-functions/send-email-utility.php:462
 msgid "Some of your prayer times will be ending soon."
 msgstr "ನಿಮ್ಮ ಕೆಲವು ಪ್ರಾರ್ಥನೆ ಸಮಯಗಳು ಶೀಘ್ರದಲ್ಲೇ ಕೊನೆಗೊಳ್ಳಲಿವೆ."
 
-#: campaign-functions/send-email-utility.php:417
+#: campaign-functions/send-email-utility.php:463
 msgid "The prayer times are:"
 msgstr "ಪ್ರಾರ್ಥನೆ ಸಮಯಗಳು:"
 
-#: campaign-functions/send-email-utility.php:421
+#: campaign-functions/send-email-utility.php:467
 msgid ""
 "To continue praying, and to keep receiving the notifications, please access "
 "your account and click \"extend\" next to your commitment(s). You can also "
@@ -153,7 +172,7 @@ msgstr ""
 "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪ್ರವೇಶಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಬದ್ಧತೆ (ಗಳ) ಪಕ್ಕದಲ್ಲಿರುವ \"ವಿಸ್ತರಿಸಿ\" "
 "ಎಂಬುದನ್ನು ಒತ್ತಿ. ನೀವು ಬಯಸಿದರೆ ನೀವು ಬೇರೆ ಸಮಯಕ್ಕೆ ಸಹ ಸೈನ್ ಅಪ್ ಮಾಡಬಹುದು."
 
-#: campaign-functions/send-email-utility.php:423
+#: campaign-functions/send-email-utility.php:469
 msgid ""
 "You do not have to do anything if you do not want to continue praying when "
 "your prayer times end."
@@ -161,32 +180,32 @@ msgstr ""
 "ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆಯ ಸಮಯಗಳು ಕೊನೆಗೊಂಡಾಗ ನೀವು ಪ್ರಾರ್ಥನೆಯನ್ನು ಮುಂದುವರಿಸಲು ಬಯಸದಿದ್ದರೆ ನೀವು "
 "ಏನನ್ನೂ ಮಾಡಬೇಕಾಗಿಲ್ಲ."
 
-#: campaign-functions/send-email-utility.php:425 parts/components.php:52
+#: campaign-functions/send-email-utility.php:471 parts/components.php:52
 #: porches/generic/site/contact-us.php:118 porches/generic/site/stats.php:244
 msgid "Thank you"
 msgstr "ಕೃತಜ್ಞತೆಗಳು"
 
-#: campaign-functions/send-email-utility.php:465
+#: campaign-functions/send-email-utility.php:511
 #: porches/generic/site/stats.php:85
 msgid "Thank you for praying with us!"
 msgstr "ನಮ್ಮೊಂದಿಗೆ ಪ್ರಾರ್ಥಿಸಿದ್ದಕ್ಕಾಗಿ ಕೃತಜ್ಞತೆಗಳು!"
 
-#: campaign-functions/send-email-utility.php:485
+#: campaign-functions/send-email-utility.php:531
 #, php-format
 msgid "Dear %s,"
 msgstr "ಆತ್ಮೀಯ %s,"
 
-#: campaign-functions/send-email-utility.php:491
+#: campaign-functions/send-email-utility.php:537
 #: porches/generic/dt-generic-porch-strings.php:38
 msgid "Strategic prayer for a Disciple Making Movement"
 msgstr "ಶಿಷ್ಯರ ಆಂದೋಲನಕ್ಕಾಗಿ ಕಾರ್ಯತಂತ್ರದ ಪ್ರಾರ್ಥನೆ"
 
-#: campaign-functions/send-email-utility.php:493
+#: campaign-functions/send-email-utility.php:539
 #, php-format
 msgid "Thank you for joining %1$s in %2$s."
 msgstr "%2$s ನಲ್ಲಿ %1$s ಗೆ ಸೇರಿದ್ದಕ್ಕಾಗಿ ಕೃತಜ್ಞತೆಗಳು."
 
-#: campaign-functions/send-email-utility.php:505
+#: campaign-functions/send-email-utility.php:551
 msgid ""
 "We will only know in eternity the full impact of the thousands of hours of "
 "prayer for the Muslim world during Ramadan. However, we know from God's Word "
@@ -196,7 +215,7 @@ msgstr ""
 "ನಿತ್ಯತ್ವದಲ್ಲಿ ಮಾತ್ರ ತಿಳಿಯುತ್ತೇವೆ. ಆದಾಗ್ಯೂ, ಪ್ರಾರ್ಥನೆಯು ಶಕ್ತಿಯುತ ಮತ್ತು ಪರಿಣಾಮಕಾರಿಯಾಗಿದೆ "
 "ಎಂದು ದೇವರ ವಾಕ್ಯದಿಂದ ನಮಗೆ ತಿಳಿದಿದೆ (ಯಾಕೋಬ 5:16)."
 
-#: campaign-functions/send-email-utility.php:508
+#: campaign-functions/send-email-utility.php:554
 msgid ""
 "Click the button below for a glimpse at what you contributed to this "
 "Ramadan. We would also love to hear impressions or words you received from "
@@ -206,7 +225,7 @@ msgstr ""
 "ಮಾಡಿ. ನೀವು ಪ್ರಾರ್ಥಿಸುವಾಗ ನೀವು ದೇವರಿಂದ ಪಡೆದ ಅನಿಸಿಕೆಗಳು ಅಥವಾ ವಾಕ್ಯಗಳನ್ನು ಕೇಳಲು "
 "ನಾವು ಇಷ್ಟಪಡುತ್ತೇವೆ."
 
-#: campaign-functions/send-email-utility.php:510
+#: campaign-functions/send-email-utility.php:556
 msgid ""
 "Lastly, the Ramadan 24/7 Prayer Stats page also has a signup section at the "
 "bottom. Make sure you are signed up to receive news about future prayer "
@@ -216,7 +235,7 @@ msgstr ""
 "ಹೊಂದಿದೆ. ಈ ಪ್ರಾರ್ಥನಾ ಸಾಧನದ ತಯಾರಕರಾದ ಪ್ರಾರ್ಥನೆ.ಸಾಧನಗಳು ಮೂಲಕ ಭವಿಷ್ಯದ ಪ್ರಾರ್ಥನಾ "
 "ಅವಕಾಶಗಳ ಕುರಿತು ವಿಷಯಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ನೀವು ಸೈನ್ ಅಪ್ ಮಾಡಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
 
-#: campaign-functions/send-email-utility.php:514
+#: campaign-functions/send-email-utility.php:560
 msgid ""
 "We will only know in eternity the full impact of our prayer. However, we "
 "know from God's Word that prayer is powerful and effective (James 5:16)."
@@ -225,7 +244,7 @@ msgstr ""
 "ಪ್ರಾರ್ಥನೆಯು ಶಕ್ತಿಯುತ ಮತ್ತು ಪರಿಣಾಮಕಾರಿ ಎಂದು ದೇವರ ವಾಕ್ಯದಿಂದ ನಮಗೆ ತಿಳಿದಿದ್ದೇವೆ (ಯಾಕೋಬ "
 "5:16)."
 
-#: campaign-functions/send-email-utility.php:517
+#: campaign-functions/send-email-utility.php:563
 msgid ""
 "Click the button below for a glimpse at what you contributed to. We would "
 "also love to hear impressions or words you received from God as you prayed."
@@ -234,7 +253,7 @@ msgstr ""
 "ಪ್ರಾರ್ಥಿಸುವಾಗ ನೀವು ದೇವರಿಂದ ಪಡೆದ ಅನಿಸಿಕೆಗಳು ಅಥವಾ ವಾಕ್ಯಗಳನ್ನು ಕೇಳಲು ನಾವು "
 "ಇಷ್ಟಪಡುತ್ತೇವೆ."
 
-#: campaign-functions/send-email-utility.php:519
+#: campaign-functions/send-email-utility.php:565
 msgid ""
 "Finally, the folks at Prayer.Tools built this prayer tool. You can make sure "
 "you're signed up to receive news about future prayer opportunities on the "
@@ -244,11 +263,11 @@ msgstr ""
 "ಪುಟದಲ್ಲಿ ಭವಿಷ್ಯದ ಪ್ರಾರ್ಥನಾ ಅವಕಾಶಗಳ ಕುರಿತು ವಿಷಯಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ನೀವು ಸೈನ್ ಅಪ್ "
 "ಮಾಡಿದ್ದೀರಿ ಎಂದು ನೀವು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಬಹುದು."
 
-#: campaign-functions/send-email-utility.php:524
+#: campaign-functions/send-email-utility.php:570
 msgid "See Prayer Stats"
 msgstr "ಪ್ರಾರ್ಥನೆ ಅಂಕಿಅಂಶಗಳನ್ನು ನೋಡಿ"
 
-#: campaign-functions/send-email-utility.php:534
+#: campaign-functions/send-email-utility.php:580
 msgid "In Christ with you,"
 msgstr "ನಿಮ್ಮೊಂದಿಗೆ ಕ್ರಿಸ್ತನಲ್ಲಿ,"
 
@@ -290,8 +309,8 @@ msgstr "ದಿನ"
 msgid "days"
 msgstr "ದಿನಗಳು"
 
-#: campaign-functions/utils.php:381
-#: porches/generic/site/edit-post-list-body.php:136
+#: campaign-functions/utils.php:396
+#: porches/generic/site/edit-post-list-body.php:135
 msgid "Edit"
 msgstr "ತಿದ್ದುಪಡಿ"
 
@@ -341,71 +360,77 @@ msgstr "ನವೀಕರಿಸಿದ ದಿನಾಂಕ ಪಟ್ಟಿಯನ್�
 msgid "Join me in praying!"
 msgstr "ಪ್ರಾರ್ಥನೆಯಲ್ಲಿ ನನ್ನೊಂದಿಗೆ ಸೇರಿರಿ!"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:277
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:280
 #: porches/generic/site/archive-body.php:35
 #: porches/generic/site/post-list-body.php:170
 #, php-format
 msgid "Content will start in %s days"
 msgstr "ವಿಷಯವು %s ದಿನಗಳಲ್ಲಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:289
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:292
 #: porches/generic/site/archive-body.php:47
 msgid "This campaign is finished. See Fuel below"
 msgstr "ಈ ಅಭಿಯಾನ ಮುಗಿದಿದೆ. ಕೆಳಗೆ ಶಕ್ತಿಯ ಮೂಲವನ್ನು ನೋಡಿ"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:311
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:314
 #: porches/generic/site/archive-body.php:69
 #: porches/generic/site/landing-body.php:48
 msgid "Prayer Timer"
 msgstr "ಪ್ರಾರ್ಥನೆ ಸಮಯ"
 
 #: magic-links/subscription-management/subscription-management.php:30
-#: magic-links/subscription-management/subscription-management.php:360
+#: magic-links/subscription-management/subscription-management.php:368
 #: parts/components-enqueue.php:54
 msgid "My Prayer Commitments"
 msgstr "ನನ್ನ ಪ್ರಾರ್ಥನೆಯ ಸಮರ್ಪಣೆಗಳು"
 
-#: magic-links/subscription-management/subscription-management.php:334
+#: magic-links/subscription-management/subscription-management.php:337
 #: porches/generic/site/stats.php:145
 msgid "Prayer Commitments"
 msgstr "ಪ್ರಾರ್ಥನೆ ಸಮರ್ಪಣೆಗಳು"
 
-#: magic-links/subscription-management/subscription-management.php:335
+#: magic-links/subscription-management/subscription-management.php:338
 msgid "Account"
 msgstr "ಖಾತೆ"
 
-#: magic-links/subscription-management/subscription-management.php:341
+#: magic-links/subscription-management/subscription-management.php:344
 msgid "Account activated!"
 msgstr "ಖಾತೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ!"
 
-#: magic-links/subscription-management/subscription-management.php:342
+#: magic-links/subscription-management/subscription-management.php:345
 msgid "Here you can manage your prayer commitments and account settings."
 msgstr "ಇಲ್ಲಿ ನೀವು ನಿಮ್ಮ ಪ್ರಾರ್ಥನಾ ಬದ್ಧತೆಗಳು ಮತ್ತು ಖಾತೆಯ ವ್ಯವಸ್ಥೆಯನ್ನು ನಿರ್ವಹಿಸಬಹುದು."
 
-#: magic-links/subscription-management/subscription-management.php:349
+#: magic-links/subscription-management/subscription-management.php:350
+#, fuzzy
+#| msgid "Your account has been deleted!"
+msgid "Your email address has been updated."
+msgstr "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ!"
+
+#: magic-links/subscription-management/subscription-management.php:357
 msgid "Links"
 msgstr "ಲಿಂಕ್ಗಳು"
 
-#: magic-links/subscription-management/subscription-management.php:350
+#: magic-links/subscription-management/subscription-management.php:358
 #: porches/generic/site/top-nav-fuel.php:28
 #: porches/generic/site/top-section.php:28
 msgid "Home"
 msgstr "ಮನೆ"
 
-#: magic-links/subscription-management/subscription-management.php:352
+#: magic-links/subscription-management/subscription-management.php:360
 #: porches/generic/site/stats.php:20 porches/generic/site/stats.php:110
 msgid "Stats"
 msgstr "ಅಂಕಿಅಂಶಗಳು"
 
-#: magic-links/subscription-management/subscription-management.php:368
+#: magic-links/subscription-management/subscription-management.php:376
 msgid "My Calendar"
 msgstr "ನನ್ನ ದಿನಾಂಕ ಪಟ್ಟಿ"
 
-#: magic-links/subscription-management/subscription-management.php:381
+#: magic-links/subscription-management/subscription-management.php:389
 msgid "Sign up for more prayer"
 msgstr "ಹೆಚ್ಚಿನ ಪ್ರಾರ್ಥನೆಗಾಗಿ ಸೈನ್ ಅಪ್ ಮಾಡಿ"
 
-#: magic-links/subscription-management/subscription-management.php:402
+#: magic-links/subscription-management/subscription-management.php:410
 msgid "This subscription has ended or is not configured correctly."
 msgstr "ಈ ಚಂದಾದಾರಿಕೆ ಕೊನೆಗೊಂಡಿದೆ ಅಥವಾ ಸರಿಯಾಗಿ ಸಂರಚನೆ ಮಾಡಿರುವುದಿಲ್ಲ."
 
@@ -493,7 +518,7 @@ msgstr "ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
 msgid "Select a Time for %s"
 msgstr "%s ಗಾಗಿ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
 
-#: parts/components-enqueue.php:64 parts/components-enqueue.php:144
+#: parts/components-enqueue.php:64 parts/components-enqueue.php:145
 msgid "Close"
 msgstr "ಮುಕ್ತಾಯ"
 
@@ -674,6 +699,12 @@ msgid "Delete this account and all the scheduled prayer times"
 msgstr "ಈ ಖಾತೆಯನ್ನು ಮತ್ತು ಎಲ್ಲಾ ನಿಗದಿತ ಪ್ರಾರ್ಥನೆ ಸಮಯವನ್ನು ಅಳಿಸಿ"
 
 #: parts/components-enqueue.php:104
+#, fuzzy
+#| msgid "Please check your email address now for your access link."
+msgid "Check your new email address to confirm the change."
+msgstr "ನಿಮ್ಮ ಪ್ರವೇಶ ಲಿಂಕ್ಗಾಗಿ ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಈಗಲೇ ಪರಿಶೀಲಿಸಿ."
+
+#: parts/components-enqueue.php:105
 msgid ""
 "So sorry. Something went wrong. Please, contact us to help you through it, "
 "or just try again."
@@ -681,133 +712,133 @@ msgstr ""
 "ಕ್ಷಮಿಸಿ. ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು, ಅದನ್ನು ಸರಿಪಡಿಸಲು ನಿಮಗೆ ಸಹಾಯ ಮಾಡುವುದಕ್ಕಾಗಿ "
 "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
-#: parts/components-enqueue.php:105
+#: parts/components-enqueue.php:106
 msgid "Your account has been deleted!"
 msgstr "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿದೆ!"
 
-#: parts/components-enqueue.php:107
+#: parts/components-enqueue.php:108
 msgid "Language"
 msgstr "ಭಾಷೆ"
 
-#: parts/components-enqueue.php:108
+#: parts/components-enqueue.php:109
 msgid "Delete"
 msgstr "ಅಳಿಸಿ"
 
-#: parts/components-enqueue.php:109
+#: parts/components-enqueue.php:110
 #: porches/generic/dt-generic-porch-strings.php:206
 msgid "See Prayer Fuel"
 msgstr "ಪ್ರಾರ್ಥನೆ ಶಕ್ತಿಯನ್ನು ನೋಡಿ"
 
-#: parts/components-enqueue.php:110
+#: parts/components-enqueue.php:111
 msgid "change time"
 msgstr "ಸಮಯವನ್ನು ಬದಲಿಸಿ"
 
-#: parts/components-enqueue.php:111
+#: parts/components-enqueue.php:112
 msgid "Stop Praying"
 msgstr "ಪ್ರಾರ್ಥನೆ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಿ"
 
-#: parts/components-enqueue.php:112
+#: parts/components-enqueue.php:113
 msgid "See prayer times"
 msgstr "ಪ್ರಾರ್ಥನೆ ಸಮಯವನ್ನು ನೋಡಿ"
 
-#: parts/components-enqueue.php:113
+#: parts/components-enqueue.php:114
 msgid "Your future prayer times will be canceled."
 msgstr "ನಿಮ್ಮ ಭವಿಷ್ಯದ ಪ್ರಾರ್ಥನೆ ಸಮಯವನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುತ್ತದೆ."
 
-#: parts/components-enqueue.php:114
+#: parts/components-enqueue.php:115
 msgid "extend"
 msgstr "ವಿಸ್ತರಿಸಿ"
 
-#: parts/components-enqueue.php:115
+#: parts/components-enqueue.php:116
 msgid "Extend Prayer Times"
 msgstr "ಪ್ರಾರ್ಥನೆ ಸಮಯವನ್ನು ವಿಸ್ತರಿಸಿ"
 
-#: parts/components-enqueue.php:116
+#: parts/components-enqueue.php:117
 msgid "Really delete this prayer time?"
 msgstr "ನಿಜವಾಗಿಯೂ ಈ ಪ್ರಾರ್ಥನೆ ಸಮಯವನ್ನು ಅಳಿಸಬಹುದೇ?"
 
-#: parts/components-enqueue.php:117
+#: parts/components-enqueue.php:118
 msgid "Delete Prayer Time"
 msgstr "ಪ್ರಾರ್ಥನೆ ಸಮಯವನ್ನು ಅಳಿಸಿ"
 
-#: parts/components-enqueue.php:118
+#: parts/components-enqueue.php:119
 msgid "Mondays"
 msgstr "ಸೋಮವಾರದಂದು"
 
-#: parts/components-enqueue.php:119
+#: parts/components-enqueue.php:120
 msgid "Tuesdays"
 msgstr "ಮಂಗಳವಾರದಂದು"
 
-#: parts/components-enqueue.php:120
+#: parts/components-enqueue.php:121
 msgid "Wednesdays"
 msgstr "ಬುಧವಾರದಂದು"
 
-#: parts/components-enqueue.php:121
+#: parts/components-enqueue.php:122
 msgid "Thursdays"
 msgstr "ಗುರುವಾರದಂದು"
 
-#: parts/components-enqueue.php:122
+#: parts/components-enqueue.php:123
 msgid "Fridays"
 msgstr "ಶುಕ್ರವಾರದಂದು"
 
-#: parts/components-enqueue.php:123
+#: parts/components-enqueue.php:124
 msgid "Saturdays"
 msgstr "ಶನಿವಾರದಂದು"
 
-#: parts/components-enqueue.php:124
+#: parts/components-enqueue.php:125
 msgid "Sundays"
 msgstr "ಭಾನುವಾರದಂದು"
 
-#: parts/components-enqueue.php:125
+#: parts/components-enqueue.php:126
 msgid "Hours"
 msgstr "ಗಂಟೆಗಳು"
 
-#: parts/components-enqueue.php:126
+#: parts/components-enqueue.php:127
 msgid "Hour"
 msgstr "ಗಂಟೆ"
 
-#: parts/components-enqueue.php:127
+#: parts/components-enqueue.php:128
 msgid "Minutes"
 msgstr "ನಿಮಿಷಗಳು"
 
-#: parts/components-enqueue.php:128
+#: parts/components-enqueue.php:129
 msgid "Change Prayer Time"
 msgstr "ಪ್ರಾರ್ಥನೆಯ ಸಮಯವನ್ನು ಬದಲಾಯಿಸಿ"
 
-#: parts/components-enqueue.php:129
+#: parts/components-enqueue.php:130
 #, php-format
 msgid "Your current prayer time is %s"
 msgstr "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಪ್ರಾರ್ಥನೆ ಸಮಯ %s ಆಗಿದೆ"
 
-#: parts/components-enqueue.php:130
+#: parts/components-enqueue.php:131
 msgid "Select a new time:"
 msgstr "ಹೊಸ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ:"
 
-#: parts/components-enqueue.php:131
+#: parts/components-enqueue.php:132
 msgid "Select a time"
 msgstr "ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
 
-#: parts/components-enqueue.php:132
+#: parts/components-enqueue.php:133
 msgid "Renew Prayer Times"
 msgstr "ಪ್ರಾರ್ಥನಾ ಸಮಯವನ್ನು ನವೀಕರಿಸಿ"
 
-#: parts/components-enqueue.php:133
+#: parts/components-enqueue.php:134
 msgid "renew"
 msgstr "ನವೀಕರಿಸಿ"
 
-#: parts/components-enqueue.php:134
+#: parts/components-enqueue.php:135
 #, php-format
 msgctxt "Extend prayer times until Feb 22"
 msgid "Until %s"
 msgstr "%s ವರೆಗೆ"
 
-#: parts/components-enqueue.php:135
+#: parts/components-enqueue.php:136
 #, php-format
 msgctxt "Extend prayer times for 12 months"
 msgid "For %s months"
 msgstr "%s ತಿಂಗಳುಗಳಿಗೆ"
 
-#: parts/components-enqueue.php:136
+#: parts/components-enqueue.php:137
 msgid ""
 "Receive news from Prayer.Tools about upcoming prayer campaigns and "
 "occasional communication from GospelAmbition.org"
@@ -815,7 +846,7 @@ msgstr ""
 "GospelAmbition.org ನಿಂದ ಮುಂಬರುವ ಪ್ರಾರ್ಥನಾ ಅಭಿಯಾನಗಳು ಮತ್ತು ಸಾಂದರ್ಭಿಕ ಸಂವಹನದ "
 "ಕುರಿತು Prayer.Tools ನಿಂದ ಸುದ್ದಿಗಳನ್ನು ಸ್ವೀಕರಿಸಿ"
 
-#: parts/components-enqueue.php:137
+#: parts/components-enqueue.php:138
 msgid ""
 "Receive emails about praying during Ramadan and helpful information about "
 "this campaign"
@@ -823,65 +854,65 @@ msgstr ""
 "ರಮಜಾನ್ ಸಮಯದಲ್ಲಿ ಪ್ರಾರ್ಥನೆಯ ಬಗ್ಗೆ ಇಮೇಲ್‌ಗಳನ್ನು ಪಡೆದುಕೊಳ್ಳಿ ಮತ್ತು ಈ ಅಭಿಯಾನ ಕುರಿತು ಉಪಯುಕ್ತ "
 "ಮಾಹಿತಿಯನ್ನು ಪಡೆದುಕೊಳ್ಳಿ"
 
-#: parts/components-enqueue.php:140
+#: parts/components-enqueue.php:141
 msgid "Text Translations"
 msgstr "ಪಠ್ಯ ಅನುವಾದಗಳು"
 
-#: parts/components-enqueue.php:141
+#: parts/components-enqueue.php:142
 msgid "Original String"
 msgstr "ಮೂಲ ಮುಗ್ಗಟ್ಟು"
 
-#: parts/components-enqueue.php:142
+#: parts/components-enqueue.php:143
 msgid "Custom Value For All Languages"
 msgstr "ಎಲ್ಲಾ ಭಾಷೆಗಳ ಗ್ರಾಹಕೀಯ ಮೌಲ್ಯ"
 
-#: parts/components-enqueue.php:143
+#: parts/components-enqueue.php:144
 msgid "Translation For Currently Selected Language"
 msgstr "ಪ್ರಸ್ತುತ ಆಯ್ಕೆಮಾಡಿದ ಭಾಷೆಗೆ ಅನುವಾದ"
 
-#: parts/components-enqueue.php:145
+#: parts/components-enqueue.php:146
 msgid "Update"
 msgstr "ನವೀಕರಿಸಿ"
 
-#: parts/components-enqueue.php:148
+#: parts/components-enqueue.php:149
 msgid "Almost there! Finish signing up by activating your account."
 msgstr ""
 "ಬಹುತೇಕ ಮುಗಿಸಲಿದ್ದೇವೆ! ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವ ಮೂಲಕ ಸೈನ್ ಅಪ್ ಮಾಡುವುದನ್ನು "
 "ಪೂರ್ಣಗೊಳಿಸಿ."
 
-#: parts/components-enqueue.php:149
+#: parts/components-enqueue.php:150
 #, php-format
 msgid "Click the \"Activate Account\" button in the email sent to: %s"
 msgstr ""
 "ಈ ವಿಳಾಸಕ್ಕೆ ಕಳುಹಿಸಿದ ಇಮೇಲ್‌ನಲ್ಲಿ \"ಖಾತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ\" ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ: %sಇವರಿಗೆ "
 "ಕಳುಹಿಸಿದ ಇಮೇಲ್ನಲ್ಲಿರುವ \"ಖಾತೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ\" ಬಟನ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ: %s"
 
-#: parts/components-enqueue.php:150
+#: parts/components-enqueue.php:151
 msgid "It will look like this:"
 msgstr "ಇದು ಈ ರೀತಿ ಕಾಣಿಸುತ್ತದೆ:"
 
-#: parts/components-enqueue.php:151
+#: parts/components-enqueue.php:152
 msgid "Pending - Verification Needed"
 msgstr "ಬಾಕಿಯಿದೆ - ಪರಿಶೀಲನೆಯ ಅಗತ್ಯವಿದೆ"
 
-#: parts/components-enqueue.php:152
+#: parts/components-enqueue.php:153
 msgid "Back to sign-up"
 msgstr "ಸೈನ್ ಅಪ್ ಗೆ ಹಿಂತಿರುಗಿ"
 
-#: parts/components-enqueue.php:153
+#: parts/components-enqueue.php:154
 msgid "So sorry. Something went wrong. You can:"
 msgstr "ಕ್ಷಮಿಸಿ. ಏನೋ ತಪ್ಪಾಗಿದೆ. ನೀವು ಮುಂದುವರೆಯಬಹುದು:"
 
-#: parts/components-enqueue.php:154
+#: parts/components-enqueue.php:155
 msgid "Try Again"
 msgstr "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
 
-#: parts/components-enqueue.php:155 porches/generic/site/contact-us.php:20
+#: parts/components-enqueue.php:156 porches/generic/site/contact-us.php:20
 #: porches/generic/site/contact-us.php:72
 msgid "Contact Us"
 msgstr "ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ"
 
-#: parts/components-enqueue.php:156
+#: parts/components-enqueue.php:157
 msgid ""
 "Please check your email to activate your account before adding more prayer "
 "times."
@@ -889,21 +920,21 @@ msgstr ""
 "ಹೆಚ್ಚಿನ ಪ್ರಾರ್ಥನೆ ಸಮಯವನ್ನು ಸೇರಿಸುವುದಕ್ಕೆ ಮೊದಲು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ನಿಮ್ಮ "
 "ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ."
 
-#: parts/components-enqueue.php:157
+#: parts/components-enqueue.php:158
 msgid "Time not covered"
 msgstr "ಸಮಯವನ್ನು ಒಳಗೊಂಡಿಲ್ಲ"
 
-#: parts/components-enqueue.php:158
+#: parts/components-enqueue.php:159
 msgid "# of people covering this time"
 msgstr "ಈ ಬಾರಿ ಆವರಿಸಿರುವ ಜನರು #"
 
-#: parts/components-enqueue.php:159
+#: parts/components-enqueue.php:160
 #, php-format
 msgctxt "Hi, let's pray together for Ramadan 2031!"
 msgid "Hi, let's pray together for %s!"
 msgstr "ಹಾಯ್, %s ಗಾಗಿ ಒಟ್ಟಿಗೆ ಪ್ರಾರ್ಥಿಸೋಣ!"
 
-#: parts/components-enqueue.php:160
+#: parts/components-enqueue.php:161
 msgid ""
 "I'm joining this prayer campaign and would love for you to join me! Please "
 "invite a couple of friends to pray with us too."
@@ -1032,7 +1063,7 @@ msgstr "ಸಾಲಿಗೆ ಹಿಂತಿರುಗಲು ವಿವರಣೆಯ�
 msgid "Message"
 msgstr "ಸಂದೇಶ"
 
-#: porches/generic/site/edit-post-list-body.php:114
+#: porches/generic/site/edit-post-list-body.php:113
 #, php-format
 msgid "Day %s"
 msgstr "%s ದಿನ"
@@ -1100,73 +1131,73 @@ msgstr ""
 "ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆಯ ಸಮಯವನ್ನು ಕುರಿತು ನಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ (ಉದಾ. ಸಾಕ್ಷಿಗಳು, ಒಳನೋಟಗಳು, "
 "ಆಶೀರ್ವಾದಗಳು, ಇತ್ಯಾದಿ)"
 
-#: porches/generic/site/stats.php:306
+#: porches/generic/site/stats.php:313
 msgid "Global Ramadan Stats"
 msgstr "ಜಾಗತಿಕ ರಂಜಾನ್ ಅಂಕಿಅಂಶಗಳು"
 
-#: porches/generic/site/stats.php:313
+#: porches/generic/site/stats.php:320
 msgid "Total Prayer Campaigns"
 msgstr "ಒಟ್ಟು ಪ್ರಾರ್ಥನೆ ಶಿಬಿರಗಳು"
 
-#: porches/generic/site/stats.php:321
+#: porches/generic/site/stats.php:328
 msgid "Countries Prayed For"
 msgstr "ದೇಶಗಳು ಪ್ರಾರ್ಥಿಸಿದ ವಿಷಯಗಳು"
 
-#: porches/generic/site/stats.php:329
+#: porches/generic/site/stats.php:336
 msgid "Intercessors"
 msgstr "ಮಧ್ಯಸ್ಥಿಕೆದಾರರು"
 
-#: porches/generic/site/stats.php:337
+#: porches/generic/site/stats.php:344
 msgid "Time Prayed"
 msgstr "ಪ್ರಾರ್ಥನೆ ಮಾಡಿದ ಸಮಯ"
 
-#: porches/generic/site/stats.php:345
+#: porches/generic/site/stats.php:352
 msgid "15 Minute Time Slots Filled"
 msgstr "15 ನಿಮಿಷಗಳ ಸಮಯದಲ್ಲಿ ಸ್ಥಳಗಳನ್ನು ಭರ್ತಿ ಮಾಡುವುದು"
 
-#: porches/generic/site/stats.php:353
+#: porches/generic/site/stats.php:360
 msgid "Loved This?"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid "You were part of"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid "more than 512,000 intercessors"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid ""
 "who committed to praying for Muslims throughout the Islamic world this "
 "Ramadan!"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "Share"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "this video"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "to invite friends to pray along!"
 msgstr ""
 
-#: porches/generic/site/stats.php:364
+#: porches/generic/site/stats.php:371
 msgid "If this blessed you, consider"
 msgstr ""
 
-#: porches/generic/site/stats.php:364
+#: porches/generic/site/stats.php:371
 msgid "paying it forward"
 msgstr ""
 
-#: porches/generic/site/stats.php:380
+#: porches/generic/site/stats.php:387
 msgid "More Prayer Opportunities"
 msgstr "ಹೆಚ್ಚಿನ ಪ್ರಾರ್ಥನೆಯ ಅವಕಾಶಗಳು"
 
-#: porches/generic/site/stats.php:384
+#: porches/generic/site/stats.php:391
 msgid ""
 "Sign up to hear about other prayer efforts and opportunities with "
 "Prayer.Tools and receive occasional communication from GospelAmbition.org."

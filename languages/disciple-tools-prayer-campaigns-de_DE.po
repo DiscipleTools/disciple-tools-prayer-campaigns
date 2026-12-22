@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Disciple.Tools - Prayer Campaigns 2.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "prayer-campaigns\n"
-"POT-Creation-Date: 2026-11-25T14:21:32+00:00\n"
+"POT-Creation-Date: 2026-12-22T12:31:18+00:00\n"
 "PO-Revision-Date: 2026-01-21 13:31+0000\n"
 "Last-Translator: Rayanna Tiederle <translator@disciple.tools>\n"
 "Language-Team: German <https://translate.disciple.tools/projects/"
@@ -31,95 +31,114 @@ msgid "Activate Account"
 msgstr "Konto aktivieren"
 
 #: campaign-functions/send-email-utility.php:94
+#: campaign-functions/send-email-utility.php:130
 msgid "Or click this link:"
 msgstr "Oder öffne diesen Link:"
 
 #: campaign-functions/send-email-utility.php:99
+#: campaign-functions/send-email-utility.php:134
 msgid "If you did not request this email, please ignore it."
 msgstr "Wenn du diese E-Mail nicht angefordert hast, ignoriere sie bitte."
 
-#: campaign-functions/send-email-utility.php:182
-#: campaign-functions/send-email-utility.php:278
+#: campaign-functions/send-email-utility.php:122
+#, fuzzy
+#| msgid "Verify your email address"
+msgid "Confirm your new email address"
+msgstr "Bestätige deine Email-Adresse"
+
+#: campaign-functions/send-email-utility.php:124
+msgid ""
+"Confirm that you want to use this email address for your prayer commitments."
+msgstr ""
+
+#: campaign-functions/send-email-utility.php:126
+#, fuzzy
+#| msgid "Verify your email address"
+msgid "Confirm Email Address"
+msgstr "Bestätige deine Email-Adresse"
+
+#: campaign-functions/send-email-utility.php:217
+#: campaign-functions/send-email-utility.php:319
 #, php-format
 msgctxt "August 18, 2021 from 03:15 am to 03:30 am for Tokyo, Japan"
 msgid "%1$s from %2$s to %3$s"
 msgstr "%1$s von %2$s bis %3$s"
 
-#: campaign-functions/send-email-utility.php:189
+#: campaign-functions/send-email-utility.php:224
 msgid "see more on your account"
 msgstr "Weitere Informationen findest du in deinem Benutzerkonto"
 
-#: campaign-functions/send-email-utility.php:201
+#: campaign-functions/send-email-utility.php:236
 msgid "Registered to pray with us!"
 msgstr "Registriert, um mit uns zu beten!"
 
-#: campaign-functions/send-email-utility.php:222
-#: campaign-functions/send-email-utility.php:310
-#: campaign-functions/send-email-utility.php:414
+#: campaign-functions/send-email-utility.php:257
+#: campaign-functions/send-email-utility.php:351
+#: campaign-functions/send-email-utility.php:460
 #, php-format
 msgid "Hello %s,"
 msgstr "Hallo %s,"
 
-#: campaign-functions/send-email-utility.php:226
-#: campaign-functions/send-email-utility.php:322
+#: campaign-functions/send-email-utility.php:261
+#: campaign-functions/send-email-utility.php:363
 msgid "Access your account to see your commitments and make changes:"
 msgstr ""
 "In deinem Benutzerkonto kannst du einsehen für welche Zeiten du dich "
 "eingetragen hast und Änderungen vornehmen:"
 
-#: campaign-functions/send-email-utility.php:227
-#: campaign-functions/send-email-utility.php:323
-#: campaign-functions/send-email-utility.php:422
+#: campaign-functions/send-email-utility.php:262
+#: campaign-functions/send-email-utility.php:364
+#: campaign-functions/send-email-utility.php:468
 #: parts/components-enqueue.php:95
 msgid "Access Account"
 msgstr "auf Benutzerkonto zugreifen"
 
-#: campaign-functions/send-email-utility.php:230
+#: campaign-functions/send-email-utility.php:265
 msgid "You signed up to pray:"
 msgstr "Du hast dich zum Beten gemeldet:"
 
-#: campaign-functions/send-email-utility.php:235
+#: campaign-functions/send-email-utility.php:270
 msgid "These are your next prayer commitments:"
 msgstr "Dies sind deine nächsten Gebetszeiten:"
 
-#: campaign-functions/send-email-utility.php:238
-#: campaign-functions/send-email-utility.php:314
+#: campaign-functions/send-email-utility.php:273
+#: campaign-functions/send-email-utility.php:355
 #, php-format
 msgid "Times are shown according to: %s time"
 msgstr "Zeiten werden angegeben nach: %s Zeit"
 
-#: campaign-functions/send-email-utility.php:242
-#: magic-links/subscription-management/subscription-management.php:371
+#: campaign-functions/send-email-utility.php:277
+#: magic-links/subscription-management/subscription-management.php:379
 msgid "Download Calendar"
 msgstr "Kalender herunterladen"
 
-#: campaign-functions/send-email-utility.php:266
+#: campaign-functions/send-email-utility.php:307
 #, php-format
 msgctxt "Click here to see the prayer prompts for today: link-html-code-here"
 msgid "Click here to see the prayer prompts for today: %s"
 msgstr "Klicke hier, um die heutigen Gebetsanliegen anzuzeigen: %s"
 
-#: campaign-functions/send-email-utility.php:284
+#: campaign-functions/send-email-utility.php:325
 #, php-format
 msgctxt "for Paris, France"
 msgid "for %s"
 msgstr "für %s"
 
-#: campaign-functions/send-email-utility.php:294
+#: campaign-functions/send-email-utility.php:335
 msgid "Prayer Time reminder!"
 msgstr "Erinnerung an deine Gebetszeit!"
 
-#: campaign-functions/send-email-utility.php:311
-#: campaign-functions/send-email-utility.php:416
-#: parts/components-enqueue.php:106
+#: campaign-functions/send-email-utility.php:352
+#: campaign-functions/send-email-utility.php:462
+#: parts/components-enqueue.php:107
 msgid "Thank you for praying with us."
 msgstr "Danke, dass du mit uns betest."
 
-#: campaign-functions/send-email-utility.php:312
+#: campaign-functions/send-email-utility.php:353
 msgid "Here are your upcoming prayer times:"
 msgstr "Hier sind deine bevorstehenden Gebetszeiten:"
 
-#: campaign-functions/send-email-utility.php:317
+#: campaign-functions/send-email-utility.php:358
 #: magic-links/campaign-magic-link.php:112
 #: magic-links/campaign-magic-link.php:114
 #: magic-links/prayer-fuel/magic-prayer-fuel.php:33
@@ -131,19 +150,19 @@ msgstr "Hier sind deine bevorstehenden Gebetszeiten:"
 msgid "Prayer Fuel"
 msgstr "Gebetsanliegen"
 
-#: campaign-functions/send-email-utility.php:412
+#: campaign-functions/send-email-utility.php:458
 msgid "[ACTION NEEDED] Continue Praying?"
 msgstr "[HANDLUNG ERFORDERLICH] Weiter beten?"
 
-#: campaign-functions/send-email-utility.php:416
+#: campaign-functions/send-email-utility.php:462
 msgid "Some of your prayer times will be ending soon."
 msgstr "Einige deiner Gebetszeiten werden bald enden."
 
-#: campaign-functions/send-email-utility.php:417
+#: campaign-functions/send-email-utility.php:463
 msgid "The prayer times are:"
 msgstr "Die Gebetszeiten sind:"
 
-#: campaign-functions/send-email-utility.php:421
+#: campaign-functions/send-email-utility.php:467
 msgid ""
 "To continue praying, and to keep receiving the notifications, please access "
 "your account and click \"extend\" next to your commitment(s). You can also "
@@ -153,7 +172,7 @@ msgstr ""
 "dein Konto zu und klicke auf \"verlängern\" neben deiner Gebetszeit. Du "
 "kannst dich auch für eine andere Zeit anmelden, wenn du möchtest."
 
-#: campaign-functions/send-email-utility.php:423
+#: campaign-functions/send-email-utility.php:469
 msgid ""
 "You do not have to do anything if you do not want to continue praying when "
 "your prayer times end."
@@ -161,33 +180,33 @@ msgstr ""
 "Du musst nichts tun, wenn du nicht weiterbeten möchtest, wenn deine "
 "Gebetszeiten enden."
 
-#: campaign-functions/send-email-utility.php:425 parts/components.php:52
+#: campaign-functions/send-email-utility.php:471 parts/components.php:52
 #: porches/generic/site/contact-us.php:118 porches/generic/site/stats.php:244
 msgid "Thank you"
 msgstr "Vielen Dank"
 
-#: campaign-functions/send-email-utility.php:465
+#: campaign-functions/send-email-utility.php:511
 #: porches/generic/site/stats.php:85
 msgid "Thank you for praying with us!"
 msgstr "Danke, dass du mit uns betest!"
 
-#: campaign-functions/send-email-utility.php:485
+#: campaign-functions/send-email-utility.php:531
 #, php-format
 msgid "Dear %s,"
 msgstr "Hallo %s"
 
-#: campaign-functions/send-email-utility.php:491
+#: campaign-functions/send-email-utility.php:537
 #: porches/generic/dt-generic-porch-strings.php:38
 msgid "Strategic prayer for a Disciple Making Movement"
 msgstr "Strategisches Gebet für eine Jüngerschaftsbewegung"
 
-#: campaign-functions/send-email-utility.php:493
+#: campaign-functions/send-email-utility.php:539
 #, php-format
 msgid "Thank you for joining %1$s in %2$s."
 msgstr ""
 "Vielen Dank, dass du dich uns im Gebet für die %1$s in %2$s anschließt."
 
-#: campaign-functions/send-email-utility.php:505
+#: campaign-functions/send-email-utility.php:551
 msgid ""
 "We will only know in eternity the full impact of the thousands of hours of "
 "prayer for the Muslim world during Ramadan. However, we know from God's Word "
@@ -198,7 +217,7 @@ msgstr ""
 "wissen jedoch aus Gottes Wort, dass Gebet mächtig und wirksam ist (Jakobus "
 "5,16)."
 
-#: campaign-functions/send-email-utility.php:508
+#: campaign-functions/send-email-utility.php:554
 msgid ""
 "Click the button below for a glimpse at what you contributed to this "
 "Ramadan. We would also love to hear impressions or words you received from "
@@ -209,7 +228,7 @@ msgstr ""
 "wenn du uns Eindrücke oder Worte, die du beim Beten von Gott erhalten hast, "
 "mitteilst."
 
-#: campaign-functions/send-email-utility.php:510
+#: campaign-functions/send-email-utility.php:556
 msgid ""
 "Lastly, the Ramadan 24/7 Prayer Stats page also has a signup section at the "
 "bottom. Make sure you are signed up to receive news about future prayer "
@@ -220,7 +239,7 @@ msgstr ""
 "du angemeldet bist, um Neuigkeiten über zukünftige Gebetsmöglichkeiten von "
 "Prayer.Tools zu erhalten."
 
-#: campaign-functions/send-email-utility.php:514
+#: campaign-functions/send-email-utility.php:560
 msgid ""
 "We will only know in eternity the full impact of our prayer. However, we "
 "know from God's Word that prayer is powerful and effective (James 5:16)."
@@ -229,7 +248,7 @@ msgstr ""
 "Wir wissen jedoch aus Gottes Wort, dass Gebet mächtig und wirksam ist "
 "(Jakobus 5,16)."
 
-#: campaign-functions/send-email-utility.php:517
+#: campaign-functions/send-email-utility.php:563
 msgid ""
 "Click the button below for a glimpse at what you contributed to. We would "
 "also love to hear impressions or words you received from God as you prayed."
@@ -238,7 +257,7 @@ msgstr ""
 "beigetragen hast. Wir würden uns auch sehr darüber freuen, wenn du uns "
 "Eindrücke oder Worte, die du beim Beten von Gott erhalten hast, mitteilst."
 
-#: campaign-functions/send-email-utility.php:519
+#: campaign-functions/send-email-utility.php:565
 msgid ""
 "Finally, the folks at Prayer.Tools built this prayer tool. You can make sure "
 "you're signed up to receive news about future prayer opportunities on the "
@@ -248,11 +267,11 @@ msgstr ""
 "Statistik-Seite kannst du dich anmelden, um Neuigkeiten über zukünftige "
 "Gebetsmöglichkeiten zu erhalten."
 
-#: campaign-functions/send-email-utility.php:524
+#: campaign-functions/send-email-utility.php:570
 msgid "See Prayer Stats"
 msgstr "siehe Gebetsstatistiken"
 
-#: campaign-functions/send-email-utility.php:534
+#: campaign-functions/send-email-utility.php:580
 msgid "In Christ with you,"
 msgstr "Gott befohlen,"
 
@@ -294,8 +313,8 @@ msgstr "Tag"
 msgid "days"
 msgstr "Tage"
 
-#: campaign-functions/utils.php:381
-#: porches/generic/site/edit-post-list-body.php:136
+#: campaign-functions/utils.php:396
+#: porches/generic/site/edit-post-list-body.php:135
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -348,74 +367,80 @@ msgstr "Sende mir den aktualisierten Kalender per E-Mail"
 msgid "Join me in praying!"
 msgstr "Bete mit mir!"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:277
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:280
 #: porches/generic/site/archive-body.php:35
 #: porches/generic/site/post-list-body.php:170
 #, php-format
 msgid "Content will start in %s days"
 msgstr "wird in %s Tagen veröffentlicht"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:289
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:292
 #: porches/generic/site/archive-body.php:47
 msgid "This campaign is finished. See Fuel below"
 msgstr "Diese Aktion ist beendet. Siehe Anliegen unten"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:311
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:314
 #: porches/generic/site/archive-body.php:69
 #: porches/generic/site/landing-body.php:48
 msgid "Prayer Timer"
 msgstr "Gebets-Timer"
 
 #: magic-links/subscription-management/subscription-management.php:30
-#: magic-links/subscription-management/subscription-management.php:360
+#: magic-links/subscription-management/subscription-management.php:368
 #: parts/components-enqueue.php:54
 msgid "My Prayer Commitments"
 msgstr "Meine Gebetszeiten"
 
-#: magic-links/subscription-management/subscription-management.php:334
+#: magic-links/subscription-management/subscription-management.php:337
 #: porches/generic/site/stats.php:145
 msgid "Prayer Commitments"
 msgstr "Gebetszeiten"
 
-#: magic-links/subscription-management/subscription-management.php:335
+#: magic-links/subscription-management/subscription-management.php:338
 msgid "Account"
 msgstr "Benutzerkonto"
 
-#: magic-links/subscription-management/subscription-management.php:341
+#: magic-links/subscription-management/subscription-management.php:344
 msgid "Account activated!"
 msgstr "Konto aktiviert!"
 
-#: magic-links/subscription-management/subscription-management.php:342
+#: magic-links/subscription-management/subscription-management.php:345
 msgid "Here you can manage your prayer commitments and account settings."
 msgstr ""
 "Hier können Sie Ihre Gebetsverpflichtungen und Kontoeinstellungen "
 "verwalten.Hier kannst du deine Gebetsverpflichtungen und Kontoeinstellungen "
 "verwalten."
 
-#: magic-links/subscription-management/subscription-management.php:349
+#: magic-links/subscription-management/subscription-management.php:350
+#, fuzzy
+#| msgid "Your account has been deleted!"
+msgid "Your email address has been updated."
+msgstr "Dein Benutzerkonto wurde gelöscht!"
+
+#: magic-links/subscription-management/subscription-management.php:357
 msgid "Links"
 msgstr "Links"
 
-#: magic-links/subscription-management/subscription-management.php:350
+#: magic-links/subscription-management/subscription-management.php:358
 #: porches/generic/site/top-nav-fuel.php:28
 #: porches/generic/site/top-section.php:28
 msgid "Home"
 msgstr "Home"
 
-#: magic-links/subscription-management/subscription-management.php:352
+#: magic-links/subscription-management/subscription-management.php:360
 #: porches/generic/site/stats.php:20 porches/generic/site/stats.php:110
 msgid "Stats"
 msgstr "Statistiken"
 
-#: magic-links/subscription-management/subscription-management.php:368
+#: magic-links/subscription-management/subscription-management.php:376
 msgid "My Calendar"
 msgstr "Mein Kalender"
 
-#: magic-links/subscription-management/subscription-management.php:381
+#: magic-links/subscription-management/subscription-management.php:389
 msgid "Sign up for more prayer"
 msgstr "Trag dich für weitere Gebetszeiten ein"
 
-#: magic-links/subscription-management/subscription-management.php:402
+#: magic-links/subscription-management/subscription-management.php:410
 msgid "This subscription has ended or is not configured correctly."
 msgstr "Diese Anmeldung ist abgelaufen oder nicht richtig konfiguriert."
 
@@ -503,7 +528,7 @@ msgstr "Wähle eine Zeit aus"
 msgid "Select a Time for %s"
 msgstr "Wähle eine Zeit für %s aus"
 
-#: parts/components-enqueue.php:64 parts/components-enqueue.php:144
+#: parts/components-enqueue.php:64 parts/components-enqueue.php:145
 msgid "Close"
 msgstr "Schließen"
 
@@ -686,6 +711,14 @@ msgid "Delete this account and all the scheduled prayer times"
 msgstr "Dieses Benutzerkonto und alle geplanten Gebetszeiten löschen"
 
 #: parts/components-enqueue.php:104
+#, fuzzy
+#| msgid "Please check your email address now for your access link."
+msgid "Check your new email address to confirm the change."
+msgstr ""
+"Bitte überprüfen Sie jetzt Ihre E-Mail-Adresse für Ihren Zugangslink.Bitte "
+"schaue in deinen E-Mails nach, ob du einen Zugangslink erhalten hast."
+
+#: parts/components-enqueue.php:105
 msgid ""
 "So sorry. Something went wrong. Please, contact us to help you through it, "
 "or just try again."
@@ -693,133 +726,133 @@ msgstr ""
 "Bitte entschuldige. Etwas ist schief gelaufen. Bitte kontaktiere uns, damit "
 "wir dir helfen können, oder versuche es einfach noch einmal."
 
-#: parts/components-enqueue.php:105
+#: parts/components-enqueue.php:106
 msgid "Your account has been deleted!"
 msgstr "Dein Benutzerkonto wurde gelöscht!"
 
-#: parts/components-enqueue.php:107
+#: parts/components-enqueue.php:108
 msgid "Language"
 msgstr "Sprache"
 
-#: parts/components-enqueue.php:108
+#: parts/components-enqueue.php:109
 msgid "Delete"
 msgstr "Löschen"
 
-#: parts/components-enqueue.php:109
+#: parts/components-enqueue.php:110
 #: porches/generic/dt-generic-porch-strings.php:206
 msgid "See Prayer Fuel"
 msgstr "Siehe Gebetsanliegen"
 
-#: parts/components-enqueue.php:110
+#: parts/components-enqueue.php:111
 msgid "change time"
 msgstr "Zeit ändern"
 
-#: parts/components-enqueue.php:111
+#: parts/components-enqueue.php:112
 msgid "Stop Praying"
 msgstr "Beten beenden"
 
-#: parts/components-enqueue.php:112
+#: parts/components-enqueue.php:113
 msgid "See prayer times"
 msgstr "siehe Gebetszeiten"
 
-#: parts/components-enqueue.php:113
+#: parts/components-enqueue.php:114
 msgid "Your future prayer times will be canceled."
 msgstr "Deine zukünftigen Gebetszeiten werden abgesagt."
 
-#: parts/components-enqueue.php:114
+#: parts/components-enqueue.php:115
 msgid "extend"
 msgstr "verlängern"
 
-#: parts/components-enqueue.php:115
+#: parts/components-enqueue.php:116
 msgid "Extend Prayer Times"
 msgstr "Gebetszeiten verlängern"
 
-#: parts/components-enqueue.php:116
+#: parts/components-enqueue.php:117
 msgid "Really delete this prayer time?"
 msgstr "Diese Gebetszeit wirklich löschen?"
 
-#: parts/components-enqueue.php:117
+#: parts/components-enqueue.php:118
 msgid "Delete Prayer Time"
 msgstr "Gebetszeit löschen"
 
-#: parts/components-enqueue.php:118
+#: parts/components-enqueue.php:119
 msgid "Mondays"
 msgstr "Montag"
 
-#: parts/components-enqueue.php:119
+#: parts/components-enqueue.php:120
 msgid "Tuesdays"
 msgstr "Dienstag"
 
-#: parts/components-enqueue.php:120
+#: parts/components-enqueue.php:121
 msgid "Wednesdays"
 msgstr "Mittwoch"
 
-#: parts/components-enqueue.php:121
+#: parts/components-enqueue.php:122
 msgid "Thursdays"
 msgstr "Donnerstag"
 
-#: parts/components-enqueue.php:122
+#: parts/components-enqueue.php:123
 msgid "Fridays"
 msgstr "Freitag"
 
-#: parts/components-enqueue.php:123
+#: parts/components-enqueue.php:124
 msgid "Saturdays"
 msgstr "Samstag"
 
-#: parts/components-enqueue.php:124
+#: parts/components-enqueue.php:125
 msgid "Sundays"
 msgstr "Sonntag"
 
-#: parts/components-enqueue.php:125
+#: parts/components-enqueue.php:126
 msgid "Hours"
 msgstr "Stunden"
 
-#: parts/components-enqueue.php:126
+#: parts/components-enqueue.php:127
 msgid "Hour"
 msgstr "Stunde"
 
-#: parts/components-enqueue.php:127
+#: parts/components-enqueue.php:128
 msgid "Minutes"
 msgstr "Minuten"
 
-#: parts/components-enqueue.php:128
+#: parts/components-enqueue.php:129
 msgid "Change Prayer Time"
 msgstr "Gebetszeiten ändern"
 
-#: parts/components-enqueue.php:129
+#: parts/components-enqueue.php:130
 #, php-format
 msgid "Your current prayer time is %s"
 msgstr "Deine aktuelle Gebetszeit ist %s"
 
-#: parts/components-enqueue.php:130
+#: parts/components-enqueue.php:131
 msgid "Select a new time:"
 msgstr "Wähle eine neue Zeit aus:"
 
-#: parts/components-enqueue.php:131
+#: parts/components-enqueue.php:132
 msgid "Select a time"
 msgstr "Wähle eine Zeit aus"
 
-#: parts/components-enqueue.php:132
+#: parts/components-enqueue.php:133
 msgid "Renew Prayer Times"
 msgstr "Gebetszeiten aktualisieren"
 
-#: parts/components-enqueue.php:133
+#: parts/components-enqueue.php:134
 msgid "renew"
 msgstr "aktualisieren"
 
-#: parts/components-enqueue.php:134
+#: parts/components-enqueue.php:135
 #, php-format
 msgctxt "Extend prayer times until Feb 22"
 msgid "Until %s"
 msgstr "Bis %s"
 
-#: parts/components-enqueue.php:135
+#: parts/components-enqueue.php:136
 #, php-format
 msgctxt "Extend prayer times for 12 months"
 msgid "For %s months"
 msgstr "Für %s Monate"
 
-#: parts/components-enqueue.php:136
+#: parts/components-enqueue.php:137
 msgid ""
 "Receive news from Prayer.Tools about upcoming prayer campaigns and "
 "occasional communication from GospelAmbition.org"
@@ -827,7 +860,7 @@ msgstr ""
 "Erhalte Neuigkeiten von Prayer.Tools über kommende Gebetskampagnen sowie "
 "gelegentliche Mitteilungen von GospelAmbition.org"
 
-#: parts/components-enqueue.php:137
+#: parts/components-enqueue.php:138
 msgid ""
 "Receive emails about praying during Ramadan and helpful information about "
 "this campaign"
@@ -835,32 +868,32 @@ msgstr ""
 "Erhalte E-Mails über das Beten während Ramadan und hilfreiche Informationen "
 "über diese Kampagne"
 
-#: parts/components-enqueue.php:140
+#: parts/components-enqueue.php:141
 msgid "Text Translations"
 msgstr "Textübersetzungen"
 
-#: parts/components-enqueue.php:141
+#: parts/components-enqueue.php:142
 msgid "Original String"
 msgstr "Originaltext"
 
-#: parts/components-enqueue.php:142
+#: parts/components-enqueue.php:143
 msgid "Custom Value For All Languages"
 msgstr "Benutzerdefinierter Wert für alle Sprachen"
 
-#: parts/components-enqueue.php:143
+#: parts/components-enqueue.php:144
 msgid "Translation For Currently Selected Language"
 msgstr "Übersetzung für die aktuell ausgewählte Sprache"
 
-#: parts/components-enqueue.php:145
+#: parts/components-enqueue.php:146
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: parts/components-enqueue.php:148
+#: parts/components-enqueue.php:149
 msgid "Almost there! Finish signing up by activating your account."
 msgstr ""
 "Fast geschafft! Schließe die Anmeldung ab, indem du dein Konto aktivierst."
 
-#: parts/components-enqueue.php:149
+#: parts/components-enqueue.php:150
 #, php-format
 msgid "Click the \"Activate Account\" button in the email sent to: %s"
 msgstr ""
@@ -868,32 +901,32 @@ msgstr ""
 "%s gesendet wurdeKlicke in der E-Mail, die an folgende Adresse gesendet "
 "wird, auf die Schaltfläche \"Konto aktivieren\": %s"
 
-#: parts/components-enqueue.php:150
+#: parts/components-enqueue.php:151
 msgid "It will look like this:"
 msgstr "Es wird so aussehen:"
 
-#: parts/components-enqueue.php:151
+#: parts/components-enqueue.php:152
 msgid "Pending - Verification Needed"
 msgstr "Ausstehend – Verifizierung erforderlich"
 
-#: parts/components-enqueue.php:152
+#: parts/components-enqueue.php:153
 msgid "Back to sign-up"
 msgstr "Zurück zur Anmeldung"
 
-#: parts/components-enqueue.php:153
+#: parts/components-enqueue.php:154
 msgid "So sorry. Something went wrong. You can:"
 msgstr "Entschuldigung. Etwas ist schief gelaufen. Du kannst:"
 
-#: parts/components-enqueue.php:154
+#: parts/components-enqueue.php:155
 msgid "Try Again"
 msgstr "Erneut versuchen"
 
-#: parts/components-enqueue.php:155 porches/generic/site/contact-us.php:20
+#: parts/components-enqueue.php:156 porches/generic/site/contact-us.php:20
 #: porches/generic/site/contact-us.php:72
 msgid "Contact Us"
 msgstr "Kontaktiere uns"
 
-#: parts/components-enqueue.php:156
+#: parts/components-enqueue.php:157
 msgid ""
 "Please check your email to activate your account before adding more prayer "
 "times."
@@ -901,21 +934,21 @@ msgstr ""
 "Bitte überprüfe deine E-Mail, um dein Konto zu aktivieren, bevor du weitere "
 "Gebetszeiten hinzufügst."
 
-#: parts/components-enqueue.php:157
+#: parts/components-enqueue.php:158
 msgid "Time not covered"
 msgstr "Zeit nicht abgedeckt"
 
-#: parts/components-enqueue.php:158
+#: parts/components-enqueue.php:159
 msgid "# of people covering this time"
 msgstr "Anzahl der Personen, die diese Zeit abdecken"
 
-#: parts/components-enqueue.php:159
+#: parts/components-enqueue.php:160
 #, php-format
 msgctxt "Hi, let's pray together for Ramadan 2031!"
 msgid "Hi, let's pray together for %s!"
 msgstr "Hallo, lass uns gemeinsam für %s beten!"
 
-#: parts/components-enqueue.php:160
+#: parts/components-enqueue.php:161
 msgid ""
 "I'm joining this prayer campaign and would love for you to join me! Please "
 "invite a couple of friends to pray with us too."
@@ -1046,7 +1079,7 @@ msgstr ""
 msgid "Message"
 msgstr "Nachricht"
 
-#: porches/generic/site/edit-post-list-body.php:114
+#: porches/generic/site/edit-post-list-body.php:113
 #, php-format
 msgid "Day %s"
 msgstr "Tag %s"
@@ -1114,73 +1147,73 @@ msgstr ""
 "Erzähle uns von deinen Gebetszeiten (z. B. Zeugnisse, Erkenntnisse, Segen "
 "usw.)"
 
-#: porches/generic/site/stats.php:306
+#: porches/generic/site/stats.php:313
 msgid "Global Ramadan Stats"
 msgstr "Ramadan-Statistiken weltweit"
 
-#: porches/generic/site/stats.php:313
+#: porches/generic/site/stats.php:320
 msgid "Total Prayer Campaigns"
 msgstr "Gebetskampagnen gesamt"
 
-#: porches/generic/site/stats.php:321
+#: porches/generic/site/stats.php:328
 msgid "Countries Prayed For"
 msgstr "Länder, für die gebetet wurde"
 
-#: porches/generic/site/stats.php:329
+#: porches/generic/site/stats.php:336
 msgid "Intercessors"
 msgstr "Fürbitter"
 
-#: porches/generic/site/stats.php:337
+#: porches/generic/site/stats.php:344
 msgid "Time Prayed"
 msgstr "Zeit, in der gebetet wurde"
 
-#: porches/generic/site/stats.php:345
+#: porches/generic/site/stats.php:352
 msgid "15 Minute Time Slots Filled"
 msgstr "15-Minuten-Zeitfenster gefüllt"
 
-#: porches/generic/site/stats.php:353
+#: porches/generic/site/stats.php:360
 msgid "Loved This?"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid "You were part of"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid "more than 512,000 intercessors"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid ""
 "who committed to praying for Muslims throughout the Islamic world this "
 "Ramadan!"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "Share"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "this video"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "to invite friends to pray along!"
 msgstr ""
 
-#: porches/generic/site/stats.php:364
+#: porches/generic/site/stats.php:371
 msgid "If this blessed you, consider"
 msgstr ""
 
-#: porches/generic/site/stats.php:364
+#: porches/generic/site/stats.php:371
 msgid "paying it forward"
 msgstr ""
 
-#: porches/generic/site/stats.php:380
+#: porches/generic/site/stats.php:387
 msgid "More Prayer Opportunities"
 msgstr "Weitere Gebetsmöglichkeiten"
 
-#: porches/generic/site/stats.php:384
+#: porches/generic/site/stats.php:391
 msgid ""
 "Sign up to hear about other prayer efforts and opportunities with "
 "Prayer.Tools and receive occasional communication from GospelAmbition.org."

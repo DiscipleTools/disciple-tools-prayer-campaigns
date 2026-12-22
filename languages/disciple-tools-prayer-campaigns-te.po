@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Disciple.Tools - Prayer Campaigns 4.9.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "prayer-campaigns\n"
-"POT-Creation-Date: 2026-11-25T14:21:32+00:00\n"
+"POT-Creation-Date: 2026-12-22T12:31:18+00:00\n"
 "PO-Revision-Date: 2026-01-21 13:31+0000\n"
 "Last-Translator: Anonymous <translator@disciple.tools>\n"
 "Language-Team: Telugu <https://translate.disciple.tools/projects/"
@@ -31,93 +31,112 @@ msgid "Activate Account"
 msgstr "ఖాతాను యాక్టివేట్ చేయండి"
 
 #: campaign-functions/send-email-utility.php:94
+#: campaign-functions/send-email-utility.php:130
 msgid "Or click this link:"
 msgstr "లేక ఈ లింక్ క్లిక్ చెయ్యండి:"
 
 #: campaign-functions/send-email-utility.php:99
+#: campaign-functions/send-email-utility.php:134
 msgid "If you did not request this email, please ignore it."
 msgstr "మీరు ఈ ఈమెయిలు కొరకు అడగకపోతే, దీనిని విస్మరించండి."
 
-#: campaign-functions/send-email-utility.php:182
-#: campaign-functions/send-email-utility.php:278
+#: campaign-functions/send-email-utility.php:122
+#, fuzzy
+#| msgid "Verify your email address"
+msgid "Confirm your new email address"
+msgstr "మీ ఈమెయిలు అడ్రస్ ను వెరిఫై చెయ్యండి"
+
+#: campaign-functions/send-email-utility.php:124
+msgid ""
+"Confirm that you want to use this email address for your prayer commitments."
+msgstr ""
+
+#: campaign-functions/send-email-utility.php:126
+#, fuzzy
+#| msgid "Verify your email address"
+msgid "Confirm Email Address"
+msgstr "మీ ఈమెయిలు అడ్రస్ ను వెరిఫై చెయ్యండి"
+
+#: campaign-functions/send-email-utility.php:217
+#: campaign-functions/send-email-utility.php:319
 #, php-format
 msgctxt "August 18, 2021 from 03:15 am to 03:30 am for Tokyo, Japan"
 msgid "%1$s from %2$s to %3$s"
 msgstr "%1$s, %2$s నుండి %3$s వరకు"
 
-#: campaign-functions/send-email-utility.php:189
+#: campaign-functions/send-email-utility.php:224
 msgid "see more on your account"
 msgstr "మీ ఎకౌంటులో మరిన్ని విషయములు చూడండి"
 
-#: campaign-functions/send-email-utility.php:201
+#: campaign-functions/send-email-utility.php:236
 msgid "Registered to pray with us!"
 msgstr "మాతో ప్రార్థించుటకు రిజిస్టర్ చేసుకున్నారు!"
 
-#: campaign-functions/send-email-utility.php:222
-#: campaign-functions/send-email-utility.php:310
-#: campaign-functions/send-email-utility.php:414
+#: campaign-functions/send-email-utility.php:257
+#: campaign-functions/send-email-utility.php:351
+#: campaign-functions/send-email-utility.php:460
 #, php-format
 msgid "Hello %s,"
 msgstr "హలో %s,"
 
-#: campaign-functions/send-email-utility.php:226
-#: campaign-functions/send-email-utility.php:322
+#: campaign-functions/send-email-utility.php:261
+#: campaign-functions/send-email-utility.php:363
 msgid "Access your account to see your commitments and make changes:"
 msgstr "మీ సమర్పణలను చూచుటకు మీ ఎకౌంటును తెరచి, మార్పులు చేయండి:"
 
-#: campaign-functions/send-email-utility.php:227
-#: campaign-functions/send-email-utility.php:323
-#: campaign-functions/send-email-utility.php:422
+#: campaign-functions/send-email-utility.php:262
+#: campaign-functions/send-email-utility.php:364
+#: campaign-functions/send-email-utility.php:468
 #: parts/components-enqueue.php:95
 msgid "Access Account"
 msgstr "మీ ఎకౌంటు తెరవండి"
 
-#: campaign-functions/send-email-utility.php:230
+#: campaign-functions/send-email-utility.php:265
 msgid "You signed up to pray:"
 msgstr "ప్రార్థించుటకు మీరు సైన్ అప్ చేశారు:"
 
-#: campaign-functions/send-email-utility.php:235
+#: campaign-functions/send-email-utility.php:270
 msgid "These are your next prayer commitments:"
 msgstr "మీ తరువాత ప్రార్థనా సమర్పణలు ఇవి:"
 
-#: campaign-functions/send-email-utility.php:238
-#: campaign-functions/send-email-utility.php:314
+#: campaign-functions/send-email-utility.php:273
+#: campaign-functions/send-email-utility.php:355
 #, php-format
 msgid "Times are shown according to: %s time"
 msgstr "సమయములు దీని ప్రకారం చూపబడినవి: %s సమయము"
 
-#: campaign-functions/send-email-utility.php:242
-#: magic-links/subscription-management/subscription-management.php:371
+#: campaign-functions/send-email-utility.php:277
+#: magic-links/subscription-management/subscription-management.php:379
 msgid "Download Calendar"
 msgstr "క్యాలెండర్ డౌన్లోడ్ చెయ్యండి"
 
-#: campaign-functions/send-email-utility.php:266
+#: campaign-functions/send-email-utility.php:307
 #, php-format
 msgctxt "Click here to see the prayer prompts for today: link-html-code-here"
 msgid "Click here to see the prayer prompts for today: %s"
 msgstr "నేటి కొరకు ప్రార్థనా విషయములను చూచుటకు ఇక్కడ క్లిక్ చెయ్యండి: %s"
 
-#: campaign-functions/send-email-utility.php:284
+#: campaign-functions/send-email-utility.php:325
 #, php-format
 msgctxt "for Paris, France"
 msgid "for %s"
 msgstr "%s కొరకు"
 
-#: campaign-functions/send-email-utility.php:294
+#: campaign-functions/send-email-utility.php:335
 msgid "Prayer Time reminder!"
 msgstr "ప్రార్థనా సమయ రిమైండర్!"
 
-#: campaign-functions/send-email-utility.php:311
-#: campaign-functions/send-email-utility.php:416
-#: parts/components-enqueue.php:106
+#: campaign-functions/send-email-utility.php:352
+#: campaign-functions/send-email-utility.php:462
+#: parts/components-enqueue.php:107
 msgid "Thank you for praying with us."
 msgstr "మాతో కలిసి ప్రార్థించినందుకు కృతజ్ఞతలు."
 
-#: campaign-functions/send-email-utility.php:312
+#: campaign-functions/send-email-utility.php:353
 msgid "Here are your upcoming prayer times:"
 msgstr "మీ రాబోవు ప్రార్థనా సమయములు ఇవే:"
 
-#: campaign-functions/send-email-utility.php:317
+#: campaign-functions/send-email-utility.php:358
 #: magic-links/campaign-magic-link.php:112
 #: magic-links/campaign-magic-link.php:114
 #: magic-links/prayer-fuel/magic-prayer-fuel.php:33
@@ -129,19 +148,19 @@ msgstr "మీ రాబోవు ప్రార్థనా సమయముల
 msgid "Prayer Fuel"
 msgstr "ప్రార్థనా ఇంధనం"
 
-#: campaign-functions/send-email-utility.php:412
+#: campaign-functions/send-email-utility.php:458
 msgid "[ACTION NEEDED] Continue Praying?"
 msgstr "[ఏక్షన్ తీసుకోవలి] ప్రార్థన కొనసాగించాలా?"
 
-#: campaign-functions/send-email-utility.php:416
+#: campaign-functions/send-email-utility.php:462
 msgid "Some of your prayer times will be ending soon."
 msgstr "మీలో కొందరి ప్రార్థనా సమయములు త్వరలోనే ముగుస్తాయి."
 
-#: campaign-functions/send-email-utility.php:417
+#: campaign-functions/send-email-utility.php:463
 msgid "The prayer times are:"
 msgstr "ప్రార్థనా సమయములు ఏవనగా:"
 
-#: campaign-functions/send-email-utility.php:421
+#: campaign-functions/send-email-utility.php:467
 msgid ""
 "To continue praying, and to keep receiving the notifications, please access "
 "your account and click \"extend\" next to your commitment(s). You can also "
@@ -151,38 +170,38 @@ msgstr ""
 "సమర్పణ(లు) ప్రక్కన ఉన్న “ఎక్స్టెండ్”ను క్లిక్ చెయ్యండ. మీరు కోరితే భిన్నమైన సమయము కొరకు కూడా సైన్ అప్ "
 "చేసుకోవచ్చు."
 
-#: campaign-functions/send-email-utility.php:423
+#: campaign-functions/send-email-utility.php:469
 msgid ""
 "You do not have to do anything if you do not want to continue praying when "
 "your prayer times end."
 msgstr "మీ ప్రార్థనా సమయములు అయిపోయిన తరువాత ప్రార్థించాలనే ఆశ మీకు లేకపోతే మీరేమి చేయనవసరం లేదు."
 
-#: campaign-functions/send-email-utility.php:425 parts/components.php:52
+#: campaign-functions/send-email-utility.php:471 parts/components.php:52
 #: porches/generic/site/contact-us.php:118 porches/generic/site/stats.php:244
 msgid "Thank you"
 msgstr "కృతజ్ఞతలు"
 
-#: campaign-functions/send-email-utility.php:465
+#: campaign-functions/send-email-utility.php:511
 #: porches/generic/site/stats.php:85
 msgid "Thank you for praying with us!"
 msgstr "మా కొరకు ప్రార్థించినందుకు కృతజ్ఞతలు!"
 
-#: campaign-functions/send-email-utility.php:485
+#: campaign-functions/send-email-utility.php:531
 #, php-format
 msgid "Dear %s,"
 msgstr "ప్రియమైన %s"
 
-#: campaign-functions/send-email-utility.php:491
+#: campaign-functions/send-email-utility.php:537
 #: porches/generic/dt-generic-porch-strings.php:38
 msgid "Strategic prayer for a Disciple Making Movement"
 msgstr "శిష్యులను చేయు ఉద్యమము కొరకు వ్యూహాత్మక ప్రార్థన"
 
-#: campaign-functions/send-email-utility.php:493
+#: campaign-functions/send-email-utility.php:539
 #, php-format
 msgid "Thank you for joining %1$s in %2$s."
 msgstr "%1$s ను %2$s లో చేర్చినందుకు కృతజ్ఞతలు."
 
-#: campaign-functions/send-email-utility.php:505
+#: campaign-functions/send-email-utility.php:551
 msgid ""
 "We will only know in eternity the full impact of the thousands of hours of "
 "prayer for the Muslim world during Ramadan. However, we know from God's Word "
@@ -192,7 +211,7 @@ msgstr ""
 "నిత్యత్వములో మాత్రమే చూడగలుగుతాము. అయితే, ప్రార్థన బలమైన మరియు ప్రభావవంతమైనది అని దేవుని వాక్యములో "
 "నుండి మాత్రమే తెలుసుకోగలము (యాకోబు 5:16)."
 
-#: campaign-functions/send-email-utility.php:508
+#: campaign-functions/send-email-utility.php:554
 msgid ""
 "Click the button below for a glimpse at what you contributed to this "
 "Ramadan. We would also love to hear impressions or words you received from "
@@ -201,7 +220,7 @@ msgstr ""
 "ఈ రంజాన్ సమయములో మీ తోడ్పాటును చూచుటకు క్రింది బటన్ ను క్లిక్ చేయండి. మీరు ప్రార్థించుచుండగా దేవుడు "
 "మీకిచ్చిన తలంపులు లేక పదములను గురించి కూడా మేము వినాలని ఆశించుచున్నాము."
 
-#: campaign-functions/send-email-utility.php:510
+#: campaign-functions/send-email-utility.php:556
 msgid ""
 "Lastly, the Ramadan 24/7 Prayer Stats page also has a signup section at the "
 "bottom. Make sure you are signed up to receive news about future prayer "
@@ -211,7 +230,7 @@ msgstr ""
 "నిర్మించిన పరికరములు. Prayer.Tools నుండి మీరు భవిష్యత్ ప్రార్థనా అవకాశముల కొరకు సమాచారములను "
 "పొందుటకు సైన్ అప్ చేసుకొనునట్లు చూడండి."
 
-#: campaign-functions/send-email-utility.php:514
+#: campaign-functions/send-email-utility.php:560
 msgid ""
 "We will only know in eternity the full impact of our prayer. However, we "
 "know from God's Word that prayer is powerful and effective (James 5:16)."
@@ -219,7 +238,7 @@ msgstr ""
 "మన ప్రార్థన యొక్క సంపూర్ణ ప్రభావమును గూర్చి మనం నిత్యత్వములో మాత్రమే తెలుసుకుంటాము. అయితే ప్రార్థన "
 "ప్రభావము మరియు శక్తిగలది అని దేవుని వాక్యము తెలుపుతుంది (యాకోబు 5:16)."
 
-#: campaign-functions/send-email-utility.php:517
+#: campaign-functions/send-email-utility.php:563
 msgid ""
 "Click the button below for a glimpse at what you contributed to. We would "
 "also love to hear impressions or words you received from God as you prayed."
@@ -227,7 +246,7 @@ msgstr ""
 "మీ తోడ్పాటును చూచుటకు క్రింది బటన్ ను క్లిక్ చేయండి. మీరు ప్రార్థించుచుండగా దేవుడు మీకిచ్చిన తలంపులు "
 "లేక పదములను గురించి కూడా మేము వినాలని ఆశించుచున్నాము."
 
-#: campaign-functions/send-email-utility.php:519
+#: campaign-functions/send-email-utility.php:565
 msgid ""
 "Finally, the folks at Prayer.Tools built this prayer tool. You can make sure "
 "you're signed up to receive news about future prayer opportunities on the "
@@ -236,11 +255,11 @@ msgstr ""
 "చివరిగా, Prayer.Tools వారు ఈ ప్రార్థనా పరికరమును నిర్మించారు. స్టాట్స్ పేజీలో మీరు భవిష్యత్ ప్రార్థనా "
 "అవకాశముల కొరకు సమాచారములను పొందుటకు సైన్ అప్ చేసుకొనునట్లు చూడండి."
 
-#: campaign-functions/send-email-utility.php:524
+#: campaign-functions/send-email-utility.php:570
 msgid "See Prayer Stats"
 msgstr "ప్రార్థనా స్టాట్స్ చూడండి"
 
-#: campaign-functions/send-email-utility.php:534
+#: campaign-functions/send-email-utility.php:580
 msgid "In Christ with you,"
 msgstr "క్రీస్తులో మీతో,"
 
@@ -282,8 +301,8 @@ msgstr "దినము"
 msgid "days"
 msgstr "రోజులు"
 
-#: campaign-functions/utils.php:381
-#: porches/generic/site/edit-post-list-body.php:136
+#: campaign-functions/utils.php:396
+#: porches/generic/site/edit-post-list-body.php:135
 msgid "Edit"
 msgstr "ఎడిట్"
 
@@ -331,71 +350,77 @@ msgstr "అప్డేట్ చేయబడిన క్యాలెండర 
 msgid "Join me in praying!"
 msgstr "ప్రార్థనలో నాతో కలవండి!"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:277
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:280
 #: porches/generic/site/archive-body.php:35
 #: porches/generic/site/post-list-body.php:170
 #, php-format
 msgid "Content will start in %s days"
 msgstr "%s రోజులలో విషయములు ఆరంభమవుతాయి"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:289
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:292
 #: porches/generic/site/archive-body.php:47
 msgid "This campaign is finished. See Fuel below"
 msgstr "ఈ కాంపెయిన్ ముగించబడింది. క్రింద ఇంధనమును చూడండి"
 
-#: magic-links/prayer-fuel/magic-prayer-fuel.php:311
+#: magic-links/prayer-fuel/magic-prayer-fuel.php:314
 #: porches/generic/site/archive-body.php:69
 #: porches/generic/site/landing-body.php:48
 msgid "Prayer Timer"
 msgstr "ప్రార్థనా సమయం"
 
 #: magic-links/subscription-management/subscription-management.php:30
-#: magic-links/subscription-management/subscription-management.php:360
+#: magic-links/subscription-management/subscription-management.php:368
 #: parts/components-enqueue.php:54
 msgid "My Prayer Commitments"
 msgstr "నా ప్రార్థనా సమర్పణలు"
 
-#: magic-links/subscription-management/subscription-management.php:334
+#: magic-links/subscription-management/subscription-management.php:337
 #: porches/generic/site/stats.php:145
 msgid "Prayer Commitments"
 msgstr "ప్రార్థనా సమర్పణలు"
 
-#: magic-links/subscription-management/subscription-management.php:335
+#: magic-links/subscription-management/subscription-management.php:338
 msgid "Account"
 msgstr "ఎకౌంటు"
 
-#: magic-links/subscription-management/subscription-management.php:341
+#: magic-links/subscription-management/subscription-management.php:344
 msgid "Account activated!"
 msgstr "ఎకౌంటు ఆక్టివేటెడ్!"
 
-#: magic-links/subscription-management/subscription-management.php:342
+#: magic-links/subscription-management/subscription-management.php:345
 msgid "Here you can manage your prayer commitments and account settings."
 msgstr "ఇక్కడ మీ ప్రార్థనా సమర్పణ మరియు ఎకౌంటు సెట్టింగ్లను నిర్వహించుకోవచ్చు."
 
-#: magic-links/subscription-management/subscription-management.php:349
+#: magic-links/subscription-management/subscription-management.php:350
+#, fuzzy
+#| msgid "Your account has been deleted!"
+msgid "Your email address has been updated."
+msgstr "మీ ఎకౌంటు డిలీట్ చేయబడింది!"
+
+#: magic-links/subscription-management/subscription-management.php:357
 msgid "Links"
 msgstr "లింక్స్"
 
-#: magic-links/subscription-management/subscription-management.php:350
+#: magic-links/subscription-management/subscription-management.php:358
 #: porches/generic/site/top-nav-fuel.php:28
 #: porches/generic/site/top-section.php:28
 msgid "Home"
 msgstr "హోం"
 
-#: magic-links/subscription-management/subscription-management.php:352
+#: magic-links/subscription-management/subscription-management.php:360
 #: porches/generic/site/stats.php:20 porches/generic/site/stats.php:110
 msgid "Stats"
 msgstr "స్టాట్స్"
 
-#: magic-links/subscription-management/subscription-management.php:368
+#: magic-links/subscription-management/subscription-management.php:376
 msgid "My Calendar"
 msgstr "మై క్యాలెండర్"
 
-#: magic-links/subscription-management/subscription-management.php:381
+#: magic-links/subscription-management/subscription-management.php:389
 msgid "Sign up for more prayer"
 msgstr "ఎక్కువ ప్రార్థన కొరకు సైన్ అప్ చేయండి"
 
-#: magic-links/subscription-management/subscription-management.php:402
+#: magic-links/subscription-management/subscription-management.php:410
 msgid "This subscription has ended or is not configured correctly."
 msgstr "ఈ సబ్స్క్రిప్షన్ ముగించబడింది లేక సరియైన రీతిలో కాన్ఫిగర్ కాలేదు."
 
@@ -483,7 +508,7 @@ msgstr "సమయం ఎంచుకోండి"
 msgid "Select a Time for %s"
 msgstr "%s కొరకు సమయం ఎంచుకోండి"
 
-#: parts/components-enqueue.php:64 parts/components-enqueue.php:144
+#: parts/components-enqueue.php:64 parts/components-enqueue.php:145
 msgid "Close"
 msgstr "ముగింపు"
 
@@ -661,6 +686,12 @@ msgid "Delete this account and all the scheduled prayer times"
 msgstr "ఈ ఎకౌంటును, షెడ్యూల్ చేయబడిన ప్రార్థనా సమయాలను డిలీట్ చేయండి"
 
 #: parts/components-enqueue.php:104
+#, fuzzy
+#| msgid "Please check your email address now for your access link."
+msgid "Check your new email address to confirm the change."
+msgstr "మీ ఎక్సెస్ లింక్ కొరకు మీ ఈమెయిలు అడ్రెస్స్ ను చూడండి."
+
+#: parts/components-enqueue.php:105
 msgid ""
 "So sorry. Something went wrong. Please, contact us to help you through it, "
 "or just try again."
@@ -668,133 +699,133 @@ msgstr ""
 "దయచేసి క్షమించండి. ఏదో తప్పు జరిగింది. దయచేసి, మీకు సహాయం చేయుటకు మమ్మును సంప్రదించండి, లేక "
 "మరొకసారి ప్రయత్నించండి."
 
-#: parts/components-enqueue.php:105
+#: parts/components-enqueue.php:106
 msgid "Your account has been deleted!"
 msgstr "మీ ఎకౌంటు డిలీట్ చేయబడింది!"
 
-#: parts/components-enqueue.php:107
+#: parts/components-enqueue.php:108
 msgid "Language"
 msgstr "భాష"
 
-#: parts/components-enqueue.php:108
+#: parts/components-enqueue.php:109
 msgid "Delete"
 msgstr "డిలీట్"
 
-#: parts/components-enqueue.php:109
+#: parts/components-enqueue.php:110
 #: porches/generic/dt-generic-porch-strings.php:206
 msgid "See Prayer Fuel"
 msgstr "ప్రార్థనా ఇంధనం చూడండి"
 
-#: parts/components-enqueue.php:110
+#: parts/components-enqueue.php:111
 msgid "change time"
 msgstr "సమయం మార్చండి"
 
-#: parts/components-enqueue.php:111
+#: parts/components-enqueue.php:112
 msgid "Stop Praying"
 msgstr "ప్రార్థించుట ఆపండి"
 
-#: parts/components-enqueue.php:112
+#: parts/components-enqueue.php:113
 msgid "See prayer times"
 msgstr "ప్రార్థనా సమయాలను చూడండి"
 
-#: parts/components-enqueue.php:113
+#: parts/components-enqueue.php:114
 msgid "Your future prayer times will be canceled."
 msgstr "మీ భవిష్యత్ ప్రార్థనా సమయాలు క్యాన్సిల్ చేయబడతాయి."
 
-#: parts/components-enqueue.php:114
+#: parts/components-enqueue.php:115
 msgid "extend"
 msgstr "పొడిగించండి"
 
-#: parts/components-enqueue.php:115
+#: parts/components-enqueue.php:116
 msgid "Extend Prayer Times"
 msgstr "ప్రార్థనా సమయాలను పొడిగించండి"
 
-#: parts/components-enqueue.php:116
+#: parts/components-enqueue.php:117
 msgid "Really delete this prayer time?"
 msgstr "ఈ ప్రార్థనా సమయాన్ని నిజంగా డిలీట్ చేయమంటారా?"
 
-#: parts/components-enqueue.php:117
+#: parts/components-enqueue.php:118
 msgid "Delete Prayer Time"
 msgstr "ప్రార్థనా సమయాన్ని డిలీట్ చేయండి"
 
-#: parts/components-enqueue.php:118
+#: parts/components-enqueue.php:119
 msgid "Mondays"
 msgstr "సోమవారాలు"
 
-#: parts/components-enqueue.php:119
+#: parts/components-enqueue.php:120
 msgid "Tuesdays"
 msgstr "మంగళవారాలు"
 
-#: parts/components-enqueue.php:120
+#: parts/components-enqueue.php:121
 msgid "Wednesdays"
 msgstr "బుధవారాలు"
 
-#: parts/components-enqueue.php:121
+#: parts/components-enqueue.php:122
 msgid "Thursdays"
 msgstr "గురువారాలు"
 
-#: parts/components-enqueue.php:122
+#: parts/components-enqueue.php:123
 msgid "Fridays"
 msgstr "శుక్రవారాలు"
 
-#: parts/components-enqueue.php:123
+#: parts/components-enqueue.php:124
 msgid "Saturdays"
 msgstr "శనివారాలు"
 
-#: parts/components-enqueue.php:124
+#: parts/components-enqueue.php:125
 msgid "Sundays"
 msgstr "ఆదివారాలు"
 
-#: parts/components-enqueue.php:125
+#: parts/components-enqueue.php:126
 msgid "Hours"
 msgstr "గంటలు"
 
-#: parts/components-enqueue.php:126
+#: parts/components-enqueue.php:127
 msgid "Hour"
 msgstr "గంట"
 
-#: parts/components-enqueue.php:127
+#: parts/components-enqueue.php:128
 msgid "Minutes"
 msgstr "నిమిషాలు"
 
-#: parts/components-enqueue.php:128
+#: parts/components-enqueue.php:129
 msgid "Change Prayer Time"
 msgstr "ప్రార్థనా సమయాన్ని మార్చండి"
 
-#: parts/components-enqueue.php:129
+#: parts/components-enqueue.php:130
 #, php-format
 msgid "Your current prayer time is %s"
 msgstr "మీ ప్రస్తుత ప్రార్థనా సమయం %s"
 
-#: parts/components-enqueue.php:130
+#: parts/components-enqueue.php:131
 msgid "Select a new time:"
 msgstr "క్రొత్త ప్రార్థనా సమయాన్ని ఎంచుకోండి:"
 
-#: parts/components-enqueue.php:131
+#: parts/components-enqueue.php:132
 msgid "Select a time"
 msgstr "సమయం ఎంచుకోండి"
 
-#: parts/components-enqueue.php:132
+#: parts/components-enqueue.php:133
 msgid "Renew Prayer Times"
 msgstr "ప్రార్థనా సమయాన్ని నూతనపరచండి"
 
-#: parts/components-enqueue.php:133
+#: parts/components-enqueue.php:134
 msgid "renew"
 msgstr "నూతనపరచండి"
 
-#: parts/components-enqueue.php:134
+#: parts/components-enqueue.php:135
 #, php-format
 msgctxt "Extend prayer times until Feb 22"
 msgid "Until %s"
 msgstr "%s వరకు"
 
-#: parts/components-enqueue.php:135
+#: parts/components-enqueue.php:136
 #, php-format
 msgctxt "Extend prayer times for 12 months"
 msgid "For %s months"
 msgstr "%s నెలలకు"
 
-#: parts/components-enqueue.php:136
+#: parts/components-enqueue.php:137
 msgid ""
 "Receive news from Prayer.Tools about upcoming prayer campaigns and "
 "occasional communication from GospelAmbition.org"
@@ -802,89 +833,89 @@ msgstr ""
 "రాబోవు ప్రార్థనా క్యాంపెయిన్ లను గూర్చి Prayer.Tools నుండి సమాచారమును, GospelAmbition.org "
 "నుండి అప్పుడప్పుడు పత్రికలను పొందండి"
 
-#: parts/components-enqueue.php:137
+#: parts/components-enqueue.php:138
 msgid ""
 "Receive emails about praying during Ramadan and helpful information about "
 "this campaign"
 msgstr ""
 "రమదాన్ సమయంలో ప్రార్థన మరియు ఈ క్యాంపెయిన్ గురించి ఉపయోగకరమైన సమాచారం గురించి ఈమెయిల్‌లను పొందండి"
 
-#: parts/components-enqueue.php:140
+#: parts/components-enqueue.php:141
 msgid "Text Translations"
 msgstr "విషయముల అనువాదాలు"
 
-#: parts/components-enqueue.php:141
+#: parts/components-enqueue.php:142
 msgid "Original String"
 msgstr "ఒరిజినల్ స్ట్రింగ్"
 
-#: parts/components-enqueue.php:142
+#: parts/components-enqueue.php:143
 msgid "Custom Value For All Languages"
 msgstr "అన్ని భాషల కస్టమ్ విలువ"
 
-#: parts/components-enqueue.php:143
+#: parts/components-enqueue.php:144
 msgid "Translation For Currently Selected Language"
 msgstr "ప్రస్తుతము ఎన్నుకున్న భాష కొరకు అనువాదము"
 
-#: parts/components-enqueue.php:145
+#: parts/components-enqueue.php:146
 msgid "Update"
 msgstr "అప్డేట్"
 
-#: parts/components-enqueue.php:148
+#: parts/components-enqueue.php:149
 msgid "Almost there! Finish signing up by activating your account."
 msgstr "ఇంచుముంచు పూర్తైనది! మీ ఎకౌంటును ఆక్టివేట్ చేయుట ద్వారా సైన్ అప్ చేయుటను ముగించండి."
 
-#: parts/components-enqueue.php:149
+#: parts/components-enqueue.php:150
 #, php-format
 msgid "Click the \"Activate Account\" button in the email sent to: %s"
 msgstr "మీకు పంపిన ఈమెయిలులో ఉన్న “ఆక్టివేట్ ఎకౌంటు” బటన్ నొక్కండి: %s"
 
-#: parts/components-enqueue.php:150
+#: parts/components-enqueue.php:151
 msgid "It will look like this:"
 msgstr "అది ఇలా కనిపిస్తుంది:"
 
-#: parts/components-enqueue.php:151
+#: parts/components-enqueue.php:152
 msgid "Pending - Verification Needed"
 msgstr "పెండింగ్- వెరిఫికేషన్ అవసరం"
 
-#: parts/components-enqueue.php:152
+#: parts/components-enqueue.php:153
 msgid "Back to sign-up"
 msgstr "సైన్-అప్ కు తిరిగి వెళ్లండి"
 
-#: parts/components-enqueue.php:153
+#: parts/components-enqueue.php:154
 msgid "So sorry. Something went wrong. You can:"
 msgstr "క్షమించండి. ఏదో తప్పు జరిగింది. మీరు ఇలా చేయవచ్చు:"
 
-#: parts/components-enqueue.php:154
+#: parts/components-enqueue.php:155
 msgid "Try Again"
 msgstr "మరలా ప్రయత్నించండి"
 
-#: parts/components-enqueue.php:155 porches/generic/site/contact-us.php:20
+#: parts/components-enqueue.php:156 porches/generic/site/contact-us.php:20
 #: porches/generic/site/contact-us.php:72
 msgid "Contact Us"
 msgstr "మమ్మును సంప్రదించండి"
 
-#: parts/components-enqueue.php:156
+#: parts/components-enqueue.php:157
 msgid ""
 "Please check your email to activate your account before adding more prayer "
 "times."
 msgstr ""
 "అధిక ప్రార్థనా సమయములను చేర్చుటకు ముందు మీ ఎకౌంటును ఆక్టివేట్ చేయునట్లు మీ ఈమెయిలు చూడండి."
 
-#: parts/components-enqueue.php:157
+#: parts/components-enqueue.php:158
 msgid "Time not covered"
 msgstr "ఇంకా పురమాయించని సమయం"
 
-#: parts/components-enqueue.php:158
+#: parts/components-enqueue.php:159
 msgid "# of people covering this time"
 msgstr "ఈ సమయము పురమాయించబడిన ప్రజలు #"
 
-#: parts/components-enqueue.php:159
+#: parts/components-enqueue.php:160
 #, php-format
 msgctxt "Hi, let's pray together for Ramadan 2031!"
 msgid "Hi, let's pray together for %s!"
 msgstr "హాయ్, %s కోసం కలిసి ప్రార్థిద్దాం!"
 
-#: parts/components-enqueue.php:160
+#: parts/components-enqueue.php:161
 msgid ""
 "I'm joining this prayer campaign and would love for you to join me! Please "
 "invite a couple of friends to pray with us too."
@@ -1008,7 +1039,7 @@ msgstr "తిరిగి ట్రాక్ మీదికి వచ్చు
 msgid "Message"
 msgstr "సందేశం"
 
-#: porches/generic/site/edit-post-list-body.php:114
+#: porches/generic/site/edit-post-list-body.php:113
 #, php-format
 msgid "Day %s"
 msgstr "రోజు %s"
@@ -1075,73 +1106,73 @@ msgid ""
 msgstr ""
 "మీ ప్రార్థనా సమయమును గురించి మాతో పంచుకోండి (ఉదా., సాక్ష్యములు, మెళకువలు, ఆశీర్వాదములు. మొ.)"
 
-#: porches/generic/site/stats.php:306
+#: porches/generic/site/stats.php:313
 msgid "Global Ramadan Stats"
 msgstr "ప్రపంచ రంజాన్ స్టాట్స్"
 
-#: porches/generic/site/stats.php:313
+#: porches/generic/site/stats.php:320
 msgid "Total Prayer Campaigns"
 msgstr "మొత్తం ప్రార్థనా క్యాంపెయిన్ లు"
 
-#: porches/generic/site/stats.php:321
+#: porches/generic/site/stats.php:328
 msgid "Countries Prayed For"
 msgstr "ప్రార్థించిన దేశముల సంఖ్య"
 
-#: porches/generic/site/stats.php:329
+#: porches/generic/site/stats.php:336
 msgid "Intercessors"
 msgstr "విజ్ఞాపన చేసినవారు"
 
-#: porches/generic/site/stats.php:337
+#: porches/generic/site/stats.php:344
 msgid "Time Prayed"
 msgstr "ప్రార్థించిన సమయం"
 
-#: porches/generic/site/stats.php:345
+#: porches/generic/site/stats.php:352
 msgid "15 Minute Time Slots Filled"
 msgstr "నింపబడిన 15 నిమిషాల ప్రార్థనా స్లాట్లు"
 
-#: porches/generic/site/stats.php:353
+#: porches/generic/site/stats.php:360
 msgid "Loved This?"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid "You were part of"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid "more than 512,000 intercessors"
 msgstr ""
 
-#: porches/generic/site/stats.php:358
+#: porches/generic/site/stats.php:365
 msgid ""
 "who committed to praying for Muslims throughout the Islamic world this "
 "Ramadan!"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "Share"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "this video"
 msgstr ""
 
-#: porches/generic/site/stats.php:360
+#: porches/generic/site/stats.php:367
 msgid "to invite friends to pray along!"
 msgstr ""
 
-#: porches/generic/site/stats.php:364
+#: porches/generic/site/stats.php:371
 msgid "If this blessed you, consider"
 msgstr ""
 
-#: porches/generic/site/stats.php:364
+#: porches/generic/site/stats.php:371
 msgid "paying it forward"
 msgstr ""
 
-#: porches/generic/site/stats.php:380
+#: porches/generic/site/stats.php:387
 msgid "More Prayer Opportunities"
 msgstr "ఎక్కువ ప్రార్థనా అవకాశాలు"
 
-#: porches/generic/site/stats.php:384
+#: porches/generic/site/stats.php:391
 msgid ""
 "Sign up to hear about other prayer efforts and opportunities with "
 "Prayer.Tools and receive occasional communication from GospelAmbition.org."
